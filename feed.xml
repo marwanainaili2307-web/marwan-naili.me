@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Marwan Naili — Research Notes</title>
-  <subtitle>Agentic systems, applied ML, security measurement. Algiers, DZ.</subtitle>
+  <subtitle>Agentic systems, applied ML, security &amp; trust-boundary measurement. Algiers, DZ.</subtitle>
   <link href="https://marwan-naili.me/" rel="alternate" type="text/html"/>
   <link href="https://marwan-naili.me/feed.xml" rel="self" type="application/atom+xml"/>
   <id>https://marwan-naili.me/</id>
-  <updated>2026-09-30T20:00:00+01:00</updated>
+  <updated>2026-11-24T12:00:00+01:00</updated>
   <author>
     <name>Marwan Naili</name>
     <email>contact@marwan-naili.me</email>
@@ -15,15 +15,41 @@
   <rights>© 2026 Marwan Naili. CC BY 4.0 for method; findings per disclosure policy.</rights>
 
   <entry>
-    <title>Critical Infrastructure Exposure Census — Rules of Engagement Published</title>
+    <title>Client-trusted entitlements: the attack surface under a student-verification flow</title>
+    <link href="https://marwan-naili.me/research/student-offer-trust-layer/" rel="alternate"/>
+    <id>https://marwan-naili.me/research/student-offer-trust-layer/</id>
+    <updated>2026-11-07T11:15:00+01:00</updated>
+    <published>2026-11-07T11:15:00+01:00</published>
+    <summary type="html">
+      Trust-boundary assessment of a live consumer verification and checkout flow. Documents five client-side trust decisions — unauthenticated organization enumeration, client-assembled checkout entitlement tokens, enumerable rejection codes, self-reported device fingerprints, and decoupled session/document checks — alongside five concrete server-side mitigations.
+    </summary>
+    <category term="trust boundaries"/>
+    <category term="security measurement"/>
+    <category term="appsec"/>
+  </entry>
+
+  <entry>
+    <title>Degradation Guards &amp; Dual-Spine Failover in Unattended Agent Loops</title>
+    <link href="https://marwan-naili.me/research/#agents" rel="alternate"/>
+    <id>https://marwan-naili.me/research/#degradation-guards</id>
+    <updated>2026-11-16T14:00:00+01:00</updated>
+    <published>2026-11-16T14:00:00+01:00</published>
+    <summary type="html">
+      Taxonomy of 7 unattended tool-loop failure classes (repetition collapse, empty-200 payloads, upstream 429 cascades, length walls, context truncation) paired with history sanitization, socket-level LD_PRELOAD allowlisting, and stateless dual-spine edge failover.
+    </summary>
+    <category term="agentic systems"/>
+    <category term="reliability"/>
+    <category term="capability security"/>
+  </entry>
+
+  <entry>
+    <title>Critical Infrastructure Exposure Census (.dz) — Interim Mail-Auth &amp; DNS Baseline</title>
     <link href="https://marwan-naili.me/research/#critical-infrastructure" rel="alternate"/>
     <id>https://marwan-naili.me/research/#critical-infrastructure</id>
-    <updated>2026-09-28T14:00:00+01:00</updated>
-    <published>2026-09-28T14:00:00+01:00</published>
+    <updated>2026-11-16T10:00:00+01:00</updated>
+    <published>2026-09-30T14:00:00+01:00</published>
     <summary type="html">
-      Passive-first measurement of Algerian critical-sector exposure — energy, water, ports, rail, telecom edge.
-      The deliverable is a chain, not a port number: observation → attribution → technology → known vulnerability → how long it has been observable.
-      Rules of engagement published before collection; disclosure to the responsible party and the regulator first.
+      Passive-first DNS/DoH, mail-authentication (DMARC/SPF), and certificate-transparency census across Algerian critical sectors. Rules of engagement enforced prior to collection; findings routed through CERT-CC / ARPCE first.
     </summary>
     <category term="security measurement"/>
     <category term="exposure"/>
@@ -31,65 +57,30 @@
   </entry>
 
   <entry>
-    <title>Small-Model Capability Floor — Experimental Design</title>
-    <link href="https://marwan-naili.me/research/#small-model-floor" rel="alternate"/>
-    <id>https://marwan-naili.me/research/#small-model-floor</id>
-    <updated>2026-09-28T14:00:00+01:00</updated>
-    <published>2026-09-28T14:00:00+01:00</published>
-    <summary type="html">
-      Model size swept against autonomous cyber-task fitness below single-GPU scale, establishing the quantitative floor
-      that current public claims only gesture at. Publication plan attached.
-    </summary>
-    <category term="research"/>
-    <category term="ml evaluation"/>
-    <category term="small models"/>
-  </entry>
-
-  <entry>
-    <title>Algerian Panoptes — Observation Layer Launched</title>
-    <link href="https://marwan-naili.me/research/#algerian-panoptes" rel="alternate"/>
-    <id>https://marwan-naili.me/research/#algerian-panoptes</id>
-    <updated>2026-09-28T02:00:00+01:00</updated>
-    <published>2026-09-28T02:00:00+01:00</published>
-    <summary type="html">
-      National Algerian-scoped geospatial observation layer running alongside global PANOPTES.
-      Cron-snapshot feed: earthquakes (EMSC), flights (adsb.lol), satellites, fires, hazards, news (GDELT).
-      Change-first design with append-only event ledger from day one.
-    </summary>
-    <category term="observation"/>
-    <category term="panoptes"/>
-    <category term="algeria"/>
-  </entry>
-
-  <entry>
-    <title>E-Mahata / Naftal Impersonation — Method Paper Published</title>
+    <title>Establishing Duration and Linkage on a Live Impersonation Operation</title>
     <link href="https://marwan-naili.me/research/impersonation-infrastructure-method/" rel="alternate"/>
     <id>https://marwan-naili.me/research/impersonation-infrastructure-method/</id>
     <updated>2026-09-29T18:00:00+01:00</updated>
     <published>2026-09-29T18:00:00+01:00</published>
     <summary type="html">
-      Two live Vercel deployments impersonating Naftal's E-Mahata brand, soliciting Edahabia card data.
-      Architectural contradiction: claims "official secure gateway" but zero application endpoints exist in 14 JS chunks.
-      Generator attribution: v0.app (Greek-letter slugs). Method paper published; coordination package drafted.
+      Passive procedure demonstrating v0.app generator attribution, JS bundle endpoint extraction (zero payment endpoints across 14 chunks / 642 KB contradicting "official gateway" claims), and edge cache-age duration inference on a live Algerian case.
     </summary>
     <category term="threat analysis"/>
     <category term="phishing"/>
-    <category term="vercel"/>
+    <category term="passive osint"/>
   </entry>
 
   <entry>
-    <title>Wateen (Saudi Blood Donation App) Leak — Verified as Re-upload</title>
+    <title>Provenance Grading for Recycled Breach Claims (Wateen Case)</title>
     <link href="https://marwan-naili.me/research/#wateen" rel="alternate"/>
     <id>https://marwan-naili.me/research/#wateen</id>
     <updated>2026-09-28T19:00:00+01:00</updated>
     <published>2026-09-28T19:00:00+01:00</published>
     <summary type="html">
-      28 Sep 2026 forum post by UpDap is a repost of a May 2026 breach (180,438 donor records).
-      Original actor lulzintel vs reposter updap unresolved. wateenapp.org currently globally unreachable.
+      28 Sep 2026 forum claim verified as a repackaged May 2026 dataset (180,438 records); primary intrusion attribution kept explicitly separate from reposter provenance.
     </summary>
-    <category term="leak analysis"/>
-    <category term="saudi arabia"/>
-    <category term="updap"/>
+    <category term="osint"/>
+    <category term="provenance"/>
   </entry>
 
 </feed>

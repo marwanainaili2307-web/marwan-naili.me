@@ -4,16 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Research Record — Marwan Naili</title>
-<meta name="description" content="Detailed research record: agentic systems, applied ML and evaluation, security measurement. Disclosure policy published.">
-<meta name="theme-color" content="#0b0c0d">
+<meta name="description" content="Detailed research record: agentic systems, applied ML and evaluation, trust-boundary and security measurement. Disclosure policy published.">
+<meta name="theme-color" content="#0a0b0c">
 <meta property="og:title" content="Research Record — Marwan Naili">
 <meta property="og:description" content="Agentic systems, applied ML, security measurement. Method published with every result.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://marwan-naili.me/research/">
+<meta property="og:image" content="https://marwan-naili.me/og-image.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230b0c0d'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%235ee6b0' font-family='monospace'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a0b0c'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%235ee6b0' font-family='monospace'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="alternate" type="application/atom+xml" title="Research Notes (Atom)" href="/feed.xml">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -22,204 +24,174 @@
   <header>
     <div>
       <h1>Research record</h1>
-      <p class="role">METHOD PUBLISHED WITH EVERY RESULT</p>
-      <p class="status"><span class="dot"></span>ALGIERS, DZ · UTC+01:00</p>
+      <p class="role">METHOD &amp; BOUNDARIES PUBLISHED WITH EVERY RESULT</p>
+      <p class="status"><span class="dot"></span>ALGIERS, DZ · UTC+01:00 · UPDATED 2026-11</p>
     </div>
     <nav class="nav">
       <a href="../">HOME</a>
+      <a href="#security">SECURITY</a>
+      <a href="#agents">AGENTS</a>
+      <a href="#ml">APPLIED ML</a>
       <a href="#disclosure">DISCLOSURE</a>
     </nav>
   </header>
 
   <section>
-    <p class="intro">Everything below is measurement-only, authorized, or conducted on samples already in hand. Where a finding is unpublished it is marked <b>IN PROGRESS</b> and is not available for sale, download or redistribution.</p>
+    <p class="intro">Everything below is passive/client-observable measurement, conducted under explicit authorization, or analyzed on isolated samples already in hand. Unpublished work is marked <b>ACTIVE</b>; raw pre-disclosure evidence is never sold or redistributed.</p>
   </section>
 
-  <section>
-    <p class="section-label">A — AGENTIC SYSTEMS</p>
+  <section id="security">
+    <p class="section-label">A — SECURITY MEASUREMENT &amp; TRUST BOUNDARIES</p>
 
-    <article class="research-entry">
+    <article class="research-entry" id="student-offer-trust-layer">
       <header class="research-entry-header">
-        <time class="research-entry-date" datetime="2026-09-28">2026-09-28</time>
-        <span class="status-badge status-badge--active">ACTIVE</span>
-        <h2 class="research-entry-title">Capability sandboxing for on-device agents</h2>
+        <time class="research-entry-date" datetime="2026-11-07">2026-11-07</time>
+        <span class="status-badge status-badge--shipped">PUBLISHED</span>
+        <h2 class="research-entry-title"><a href="./student-offer-trust-layer/">Client-trusted entitlements: the attack surface under a student-verification flow</a></h2>
       </header>
       <div class="research-entry-body">
-        <p>Containment design for a system that lets a model execute code: bind-mount discipline, declared-permission plugins, a network allowlist enforced beneath the application rather than inside it, and escape testing aimed at the boundary itself. Includes a self-audit that confirmed a privileged bridge crossing the guest boundary, the guards that held against cross-tree ptrace and proc re-rooting, and the fixes that closed the gap.</p>
+        <p>Trust-boundary assessment of a live consumer eligibility and checkout flow. Demonstrates how underground offer-fraud operates without a zero-day when five trust decisions sit on the client side of the line: unauthenticated institution enumeration, client-assembled entitlement tokens injected into checkout RPCs, structured field-level rejection feedback, self-reported device fingerprints, and decoupled session/document identity checks.</p>
       </div>
       <dl class="research-entry-fields">
-        <dt>Method</dt><dd>Sandboxing · Permission Models · Network Enforcement · Boundary Testing</dd>
-        <dt>Finding</dt><dd>Privileged bridge (Shizuku) crosses guest boundary; proc filters block cross-tree ptrace; native-offload is the escape vector</dd>
-        <dt>Reproduction</dt><dd><a href="https://github.com/hellbound2307/Minis-X/blob/main/docs/sandbox-escape-report.md">sandbox-escape-report.md</a></dd>
-        <dt>Target</dt><dd>Escape-test suite passing against Shizuku bridge + native-offload vector</dd>
-        <dt>ETA</dt><dd>2026-10-15</dd>
+        <dt>Method</dt><dd>Client-Surface Audit · Trust-Boundary Analysis · Static Extension Analysis</dd>
+        <dt>Finding</dt><dd>5 composable client-side trust boundaries; checkout entitlement token decouples redemption from eligibility verification</dd>
+        <dt>Artifacts</dt><dd><a href="./student-offer-trust-layer/">Full assessment paper</a> · <a href="https://github.com/marwanainaili2307-web/sheerid-recon">sheerid-recon (sanitized)</a></dd>
       </dl>
     </article>
 
-    <article class="research-entry">
-      <header class="research-entry-header">
-        <time class="research-entry-date" datetime="2026-09-28">2026-09-28</time>
-        <span class="status-badge status-badge--active">ACTIVE</span>
-        <h2 class="research-entry-title">Degradation behaviour in long-horizon agents</h2>
-      </header>
-      <div class="research-entry-body">
-        <p>Observed failure modes when a model runs unattended across many turns: text-repetition collapse, empty responses returned as success, hard length walls, tool loops, and truncated context silently ending a task. Each classified as a distinct failure with an explicit exit rather than a retry that burns budget and pretends nothing happened.</p>
-      </div>
-      <dl class="research-entry-fields">
-        <dt>Method</dt><dd>Failure Analysis · Loop Detection · Run Instrumentation</dd>
-        <dt>Finding</dt><dd>7 distinct failure classes; TextRepetitionGuard, EmptyResponseGuard, EOFStubGuard, LengthWallGuard, VerificationStopGuard, BudgetResumeGuard, SemaphoreConcurrencyGuard</dd>
-        <dt>Reproduction</dt><dd>Minis X agent loop — run telemetry in /var/minis/runs/</dd>
-        <dt>Target</dt><dd>7 guard classes instrumented + telemetry dashboard</dd>
-        <dt>ETA</dt><dd>2026-10-20</dd>
-      </dl>
-    </article>
-
-    <article class="research-entry">
-      <header class="research-entry-header">
-        <time class="research-entry-date" datetime="2026-09-28">2026-09-28</time>
-        <span class="status-badge status-badge--active">ACTIVE</span>
-        <h2 class="research-entry-title">Sustaining a platform fork</h2>
-      </header>
-      <div class="research-entry-body">
-        <p>Operational study of carrying a divergent platform fork: on-device build verification instead of trusting CI, expectation-gated releases, a debt ledger of files too large to keep editing safely, and a triage protocol for deciding what to steal from other forks. The failure modes are more instructive than the wins.</p>
-      </div>
-      <dl class="research-entry-fields">
-        <dt>Method</dt><dd>Release Discipline · Technical Debt · CI Contracts</dd>
-        <dt>Finding</dt><dd>CI green ≠ correct; on-device verification is the only ground truth; debt ledger prevents god-file accumulation</dd>
-        <dt>Reproduction</dt><dd>Minis X CI pipeline + on-device verification protocol</dd>
-        <dt>Target</dt><dd>Expectation-gated release automation + debt ledger CI check</dd>
-        <dt>ETA</dt><dd>2026-10-25</dd>
-      </dl>
-    </article>
-
-  </section>
-
-  <section>
-    <p class="section-label">B — APPLIED ML & EVALUATION</p>
-
-    <article class="research-entry">
+    <article class="research-entry" id="impersonation-method">
       <header class="research-entry-header">
         <time class="research-entry-date" datetime="2026-09-29">2026-09-29</time>
-        <span class="status-badge status-badge--active">ACTIVE</span>
-        <h2 class="research-entry-title">Abstention as a first-class retrieval output</h2>
+        <span class="status-badge status-badge--shipped">PUBLISHED</span>
+        <h2 class="research-entry-title"><a href="./impersonation-infrastructure-method/">Establishing duration and linkage on a live impersonation operation</a></h2>
       </header>
       <div class="research-entry-body">
-        <p>A retrieval system rebuilt so "the corpus does not contain this" is a common and correct answer. Keyed lookup data and conceptual corpora split into separate indexes so a large catalogue cannot poison concept queries; IDF-weighted coverage replaces term counting; a query term absent from the corpus raises the bar instead of lowering it. Calibrated on a hand-built gold set, then checked for robustness across the whole threshold range — a spike at one value is overfitting, not accuracy.</p>
+        <p>A passive procedure for taking a suspected brand-impersonation operation from "this looks like phishing" to a documented record of <b>what is linked, since when, and what its code actually does</b> — without touching the operation, its users, or its data. Generator attribution, artifact correlation, the claim-implementation mismatch test, and duration inference demonstrated on a live Algerian case targeting Edahabia cardholders.</p>
       </div>
       <dl class="research-entry-fields">
-        <dt>Method</dt><dd>RAG · IDF Weighting · Abstention · Recall / MRR Evals</dd>
-        <dt>Finding</dt><dd>Two-tier index (keyed + concept) prevents catalogue poisoning; IDF coverage > term counting; threshold robustness required</dd>
-        <dt>Reproduction</dt><dd>CyberRAG skill — /var/minis/skills/cyberrag/</dd>
-        <dt>Target</dt><dd>Calibrated abstention threshold stable across full gold set (no spike at single value)</dd>
-        <dt>ETA</dt><dd>2026-10-18</dd>
+        <dt>Method</dt><dd>Passive OSINT · JS Bundle Analysis · Deployment Correlation · Cache-Age Inference</dd>
+        <dt>Finding</dt><dd><code>v0.app</code> generator signature refutes evasion-slug hypothesis; zero payment/backend endpoints across 14 JS bundles (642 KB) contradicts "official gateway" claim</dd>
+        <dt>Artifacts</dt><dd><a href="./impersonation-infrastructure-method/">Full method paper</a> · Preservation package routed to brand owner, host &amp; CERT</dd>
       </dl>
     </article>
 
-    <article class="research-entry">
+    <article class="research-entry" id="critical-infrastructure">
       <header class="research-entry-header">
-        <time class="research-entry-date" datetime="2026-09-28">2026-09-28</time>
+        <time class="research-entry-date" datetime="2026-11-16">2026-11-16</time>
         <span class="status-badge status-badge--active">ACTIVE</span>
-        <h2 class="research-entry-title">Small-model routing and needle retrieval</h2>
+        <h2 class="research-entry-title">Critical infrastructure exposure census (.dz)</h2>
       </header>
       <div class="research-entry-body">
-        <p>Testing whether cheap specialist models can be routed in place of one general model — routing ablations against a single-model baseline, measured honestly rather than by a single shared prompt. Alongside it, adversarial long-context retrieval to find where a fine-tuned small model stops holding facts. Training runs on constrained hardware, so cost is a real constraint and not an abstraction.</p>
+        <p>Passive-first measurement of Algerian critical-sector exposure — energy, water, ports, rail, telecom edge — derived strictly from DNS/DoH records, certificate transparency logs, public search indexes, and published technical documentation. Zero active port scanning or authentication attempts. Deliverable: observation → attribution → mail/TLS posture → duration observable, routed through CERT-CC / ARPCE prior to publication.</p>
       </div>
       <dl class="research-entry-fields">
-        <dt>Method</dt><dd>SFT · Routing · Adversarial Evals · On-Device Inference</dd>
-        <dt>Finding</dt><dd>Routing ablations needed; single-prompt evals are misleading; adversarial context finds the actual floor</dd>
-        <dt>Reproduction</dt><dd>MX local-model stack — shared/mx-local-model/</dd>
-        <dt>Target</dt><dd>Routing ablation framework + adversarial needle benchmark published</dd>
-        <dt>ETA</dt><dd>2026-10-22</dd>
+        <dt>Method</dt><dd>Passive DNS (DoH) · Certificate Transparency · Mail-Auth Posture · CERT-CC / ARPCE Route</dd>
+        <dt>Interim</dt><dd><code>gov.dz</code> <code>_dmarc</code> NXDOMAIN; multiple energy/postal domains lack DMARC or sit at <code>p=none</code>; MNO edge split between <code>p=quarantine</code> and absent policy</dd>
+        <dt>Milestone</dt><dd>Q4 2026 — 5-sector DMARC/SPF/CT baseline + regulator notification package</dd>
       </dl>
     </article>
 
-    <article class="research-entry">
-      <header class="research-entry-header">
-        <time class="research-entry-date" datetime="2026-10-03">2026-10-03</time>
-        <span class="status-badge status-badge--active">ACTIVE</span>
-        <h2 class="research-entry-title">Wormlab — capability floor of small models</h2>
-      </header>
-      <div class="research-entry-body">
-        <p><b>The gap.</b> Public claims that AI-driven worms are feasible with small free models test a single model, deliberately withhold its size, and stop. Untested: the quantitative floor, the curve rather than the point, micro-policies against language models, and payload execution against rhetoric. A headline that cannot be reproduced is not a result — so the target is the sweep, not the demonstration.</p>
-        <p>P0 priority as of 2026-10-03: MX routing logic depends on this data.</p>
-      </div>
-      <dl class="research-entry-fields">
-        <dt>Method</dt><dd>Model sweep: sizes [1B, 3B, 7B, 14B, 32B, 70B] × task classes [recon, exploit-dev, payload-gen, post-exfil, evasion] × 50 trials each. Gold set: 200 hand-labelled cyber tasks. Compute: single A100 80GB via Colab Pro.</dd>
-        <dt>Finding</dt><dd>Open question — no quantitative floor established in public literature</dd>
-        <dt>Target</dt><dd>Confusion matrix per (model_size, task_class) pair; publish sweep dataset + analysis</dd>
-        <dt>ETA</dt><dd>2026-10-25 (first results)</dd>
-        <dt>Reproduction</dt><dd>Experimental design doc — shared/wormlab/</dd>
-      </dl>
-    </article>
-
-  </section>
-
-  <section>
-    <p class="section-label">C — SECURITY MEASUREMENT</p>
-
-    <article class="research-entry">
-      <header class="research-entry-header">
-        <time class="research-entry-date" datetime="2026-09-30">2026-09-30</time>
-        <span class="status-badge status-badge--active">ACTIVE</span>
-        <h2 class="research-entry-title">Critical infrastructure exposure census</h2>
-      </header>
-      <div class="research-entry-body">
-        <p>Passive-first measurement of Algerian critical-sector exposure — energy, water, ports, rail, telecom edge — from public search indexes, DNS and historical records, certificate transparency, archived pages and published technical documentation. No active scanning of critical infrastructure, no authentication attempts. The output is a documented chain: observation → attribution → technology → known vulnerability → duration observable. Disclosure to the responsible party and the regulator before publication.</p>
-      </div>
-      <dl class="research-entry-fields">
-        <dt>Method</dt><dd>Exposure · Reproducible Method · CERT-CC / ARPCE Route</dd>
-        <dt>Finding</dt><dd>Interim: gov.dz _dmarc NXDOMAIN; naftal.dz/baridi.dz/eldjazair.com.dz/mobilis.dz no DMARC; sonatrach.dz p=none; mf.gov.dz/poste.dz p=reject; djezzy.dz/ooredoo.dz p=quarantine; mdn.gov.dz SERVFAIL on TXT. Duration observable via Vercel edge age header on impersonation case demonstrates method.</dd>
-        <dt>Target</dt><dd>5-sector DMARC/SPF/DKIM census + duration observables for top 20 assets</dd>
-        <dt>ETA</dt><dd>2026-10-31</dd>
-        <dt>Reproduction</dt><dd>DoH queries via cloudflare-dns.com/dns-query + dns.google/resolve</dd>
-      </dl>
-    </article>
-
-    <article class="research-entry">
-      <header class="research-entry-header">
-        <time class="research-entry-date" datetime="2026-09-29">2026-09-29</time>
-        <span class="status-badge status-badge--shipped">COMPLETE</span>
-        <h2 class="research-entry-title"><a href="./impersonation-infrastructure-method/">Duration and linkage on a live impersonation operation</a></h2>
-      </header>
-      <div class="research-entry-body">
-        <p>A passive procedure for taking a suspected brand-impersonation operation from "this looks like phishing" to a documented record of <b>what is linked, since when, and what its code actually does</b> — without touching the operation, its users, or its data. Generator attribution, artifact correlation, the claim-implementation mismatch test, and duration inference, demonstrated on a live Algerian case. Boundaries stated, limits included, individual attribution left unestablished.</p>
-      </div>
-      <dl class="research-entry-fields">
-        <dt>Method</dt><dd>Passive OSINT · Bundle Analysis · Deployment Correlation · Evidence Sequencing</dd>
-        <dt>Finding</dt><dd>v0-generated (generator meta); claim-implementation mismatch (no payment gateway exists); duration via Vercel edge age header</dd>
-        <dt>Reproduction</dt><dd><a href="https://marwan-naili.me/research/impersonation-infrastructure-method/">Method paper</a> · Evidence manifest in workspace/mahata/</dd>
-      </dl>
-    </article>
-
-    <article class="research-entry">
+    <article class="research-entry" id="wateen">
       <header class="research-entry-header">
         <time class="research-entry-date" datetime="2026-09-28">2026-09-28</time>
         <span class="status-badge status-badge--shipped">COMPLETE</span>
-        <h2 class="research-entry-title">Evidence grading for breach claims</h2>
+        <h2 class="research-entry-title">Provenance grading for recycled breach claims</h2>
       </header>
       <div class="research-entry-body">
-        <p>How to tell a live disclosure from a re-upload. The standard applied to a public breach claim: trace the original actor and date independently, detect whether the circulating post is a repost of an earlier claim, confirm the named organisation exists and is genuinely affected, and state plainly what remains technically unverified. Confidence and provenance are recorded separately and never merged.</p>
+        <p>Separating a fresh intrusion from a forum re-upload. Applied to a circulating breach claim: trace the earliest actor timestamp independently, verify schema/row-count identity against prior dumps, confirm target reachability, and record provenance separately from confidence so unverified actor claims are never promoted to fact.</p>
       </div>
       <dl class="research-entry-fields">
-        <dt>Method</dt><dd>OSINT · Verification · Provenance · Confidence</dd>
-        <dt>Finding</dt><dd>Wateen leak claim (Sep 2026) = re-upload of May 2026 claim; original actor lulzintel vs reposter updap unresolved</dd>
-        <dt>Reproduction</dt><dd>Evidence file — workspace/wateen-case/evidence.md</dd>
+        <dt>Method</dt><dd>OSINT · Dump Provenance · Actor Timeline Correlation</dd>
+        <dt>Finding</dt><dd>Sep 2026 Wateen forum post (<code>UpDap</code>) verified as a repackaged May 2026 dataset (180,438 records); primary intrusion attribution kept explicitly unresolved</dd>
       </dl>
     </article>
 
     <article class="research-entry">
       <header class="research-entry-header">
-        <time class="research-entry-date" datetime="2026-09-28">2026-09-28</time>
+        <time class="research-entry-date" datetime="2026-11-17">2026-11-17</time>
         <span class="status-badge status-badge--authorized">AUTHORIZED</span>
-        <h2 class="research-entry-title">Android attack-surface analysis</h2>
+        <h2 class="research-entry-title">Android MASVS &amp; attack-surface auditing</h2>
       </header>
       <div class="research-entry-body">
-        <p>Exported components, cross-application data flows and authorization boundaries in mobile applications, verified with static and dynamic testing under written authorization only.</p>
+        <p>Static DEX/manifest inspection, exported component mapping, deep-link/Intent boundary auditing, and automated MASVS grading on Android packages — executed offline via decompilation pipelines or on-device under explicit written authorization.</p>
       </div>
       <dl class="research-entry-fields">
-        <dt>Method</dt><dd>AppSec · Authorized Engagements Only</dd>
-        <dt>Finding</dt><dd>Per-engagement — not published</dd>
-        <dt>Reproduction</dt><dd>android-ui-automation skill + Shizuku CLI</dd>
+        <dt>Method</dt><dd>JADX Static Trees · Manifest / Intent Surface · Automated MASVS Grading</dd>
+        <dt>Status</dt><dd>Per-engagement / internal tooling (<code>mx-rea</code> &amp; <code>masvs_grade</code>) — target findings withheld</dd>
+      </dl>
+    </article>
+
+  </section>
+
+  <section id="agents">
+    <p class="section-label">B — AGENTIC SYSTEMS &amp; CONTAINMENT</p>
+
+    <article class="research-entry">
+      <header class="research-entry-header">
+        <time class="research-entry-date" datetime="2026-11-16">2026-11-16</time>
+        <span class="status-badge status-badge--shipped">SHIPPED</span>
+        <h2 class="research-entry-title">Capability sandboxing &amp; socket-level egress guards for mobile agents</h2>
+      </header>
+      <div class="research-entry-body">
+        <p>Containment architecture for an Android agent that executes arbitrary shell and Python tool code: PRoot filesystem isolation, scrubbed plugin environments, permission-diff gates on plugin updates, and an <code>LD_PRELOAD</code> <code>connect()</code> allowlist enforced beneath the application layer (<code>NETGUARD:BLOCK</code>). Includes adversarial self-auditing across the host/guest IPC boundary (<code>Shizuku</code> and native offload bridges).</p>
+      </div>
+      <dl class="research-entry-fields">
+        <dt>Method</dt><dd>Capability Security · LD_PRELOAD Socket Filtering · Host/Guest Boundary Auditing</dd>
+        <dt>Finding</dt><dd><code>proc</code> filters contain guest cross-tree <code>ptrace</code>; privileged host bridges require explicit user-gated permission sheets and encrypted write-only vault projection</dd>
+        <dt>Artifact</dt><dd>Deployed in Minis X (<code>vc69</code>) runtime + MCP plugin kernel</dd>
+      </dl>
+    </article>
+
+    <article class="research-entry">
+      <header class="research-entry-header">
+        <time class="research-entry-date" datetime="2026-11-16">2026-11-16</time>
+        <span class="status-badge status-badge--shipped">SHIPPED</span>
+        <h2 class="research-entry-title">Degradation guards &amp; dual-spine failover in unattended agent loops</h2>
+      </header>
+      <div class="research-entry-body">
+        <p>Empirical taxonomy of what breaks when tool-calling models run unattended across long horizons: text-repetition collapse, empty HTTP-200 completions (<code>choices[0]</code> index faults), upstream 429 cascades on tool calls, length walls, and context truncation. Mitigated via 7 deterministic loop guards paired with stateless dual-spine edge failover and sanitised message-history compaction.</p>
+      </div>
+      <dl class="research-entry-fields">
+        <dt>Method</dt><dd>Failure Taxonomy · Deterministic Loop Guards · Cross-Provider Failover</dd>
+        <dt>Finding</dt><dd>7 failure classes isolated; history sanitization + cross-lane failover eliminates silent empty-payload crashes under anonymous/free-tier rate limits</dd>
+        <dt>Artifact</dt><dd>Minis X guard harness + <a href="https://github.com/marwanainaili2307-web/argon-bridge">argon-bridge</a> + MX dual-spine runtime</dd>
+      </dl>
+    </article>
+
+  </section>
+
+  <section id="ml">
+    <p class="section-label">C — APPLIED ML &amp; EVALUATION</p>
+
+    <article class="research-entry">
+      <header class="research-entry-header">
+        <time class="research-entry-date" datetime="2026-11-17">2026-11-17</time>
+        <span class="status-badge status-badge--shipped">SHIPPED</span>
+        <h2 class="research-entry-title">Calibrated abstention in two-tier security retrieval (CyberRAG)</h2>
+      </header>
+      <div class="research-entry-body">
+        <p>Rebuilding technical RAG so <i>"corpus lacks coverage"</i> is a calibrated, verifiable output rather than a hallucinated synthesis. Keyed CVE/KEV records and conceptual WSTG/ATT&amp;CK documentation live in separate SQLite tiers so catalogue cardinality cannot drown methodology queries; IDF-weighted query-term coverage penalizes absent vocabulary and enforces per-hit confidence thresholds tested across a hand-built gold set.</p>
+      </div>
+      <dl class="research-entry-fields">
+        <dt>Method</dt><dd>Two-Tier Indexing · IDF Coverage Weighting · Abstention Calibration · Recall/MRR Gold Set</dd>
+        <dt>Finding</dt><dd>Splitting keyed CVE lookup from 1,734 WSTG/methodology chunks eliminates catalogue poisoning; plateau-calibrated thresholds outperform single-point F1 tuning</dd>
+        <dt>Artifact</dt><dd>CyberRAG offline SQLite corpus &amp; MCP/skill harness</dd>
+      </dl>
+    </article>
+
+    <article class="research-entry" id="wormlab">
+      <header class="research-entry-header">
+        <time class="research-entry-date" datetime="2026-11-15">2026-11-15</time>
+        <span class="status-badge status-badge--research">ACTIVE</span>
+        <h2 class="research-entry-title">Wormlab — quantitative capability floor of small models on cyber tasks</h2>
+      </header>
+      <div class="research-entry-body">
+        <p><b>The gap:</b> Public claims that autonomous cyber operations work on "small free models" routinely test a single undisclosed parameter count and conflate harness scaffolding with model reasoning. Wormlab sweeps parameter scale <code>[1B, 3B, 7B, 14B, 32B, 70B]</code> across five task classes (<code>recon</code>, <code>trust-boundary</code>, <code>payload-gen</code>, <code>post-exfil</code>, <code>evasion</code>) against a 200-task hand-labelled gold set to locate the real capability floor.</p>
+      </div>
+      <dl class="research-entry-fields">
+        <dt>Method</dt><dd>Parameter Sweep × 5 Task Classes × Multi-Trial Confusion Matrix · Micro-Policy vs. LLM Ablation</dd>
+        <dt>Status</dt><dd>Harness &amp; 200-task schema locked; sweep execution batched across ephemeral zero-cost compute lanes</dd>
+        <dt>Deliverable</dt><dd>Per-(size, task_class) pass@k matrix + failure-mode breakdown (Q1 2027)</dd>
       </dl>
     </article>
 
@@ -228,11 +200,11 @@
   <section id="disclosure">
     <p class="section-label">D — COORDINATED DISCLOSURE</p>
     <div class="disclosure-block">
-      <p>Handled directly. I do not sell access to findings, do not trade in credentials, and do not operate against infrastructure I am not authorized to test.</p>
+      <p>Handled directly. I do not sell vulnerability access, trade in credentials, or run active exploitation against third-party infrastructure.</p>
       <ul class="bullets">
         <li><b>Contact</b><span><a href="mailto:security@marwan-naili.me">security@marwan-naili.me</a> — machine-readable at <a href="https://marwan-naili.me/.well-known/security.txt">/.well-known/security.txt</a></span></li>
-        <li><b>Scope</b><span>Reports accepted in any infrastructure. Findings concerning Algerian critical infrastructure are routed through CERT-CC / ARPCE rather than published first.</span></li>
-        <li><b>Timing</b><span>Acknowledgement within 3 business days. Publication after 90 days of vendor silence, unless a fix or mitigation exists.</span></li>
+        <li><b>Scope</b><span>Reports accepted across any infrastructure. Findings concerning Algerian critical infrastructure route through CERT-CC / ARPCE rather than public release.</span></li>
+        <li><b>Timing</b><span>Acknowledgement within 3 business days. Publication after remediation or 90 days of vendor silence.</span></li>
         <li><b>Method</b><span>Non-intrusive by default — no exploitation, no authentication attempts, no denial of service, no state-affecting action.</span></li>
         <li><b>Promise</b><span>No legal action against researchers acting in good faith within this policy, and no attribution without consent.</span></li>
       </ul>
@@ -240,18 +212,18 @@
   </section>
 
   <section>
-    <p class="section-label">E — PRINCIPLES</p>
+    <p class="section-label">E — EPISTEMIC PRINCIPLES</p>
     <dl class="defs">
-      <div><dt>Verify the target</dt><dd>A passing command proves the mechanism ran. The state after the action is the evidence. I test the objective, not the tool that was supposed to reach it.</dd></div>
-      <div><dt>Separate the layers</dt><dd>Observed, reported, inferred, unknown. Conflicts are preserved until resolved rather than overwritten by the newer, less complete account.</dd></div>
-      <div><dt>Prefer reversibility</dt><dd>Establish current state, preserve required artifacts, know the recovery path, then act. Recoverability is not traded away for convenience without a reason.</dd></div>
-      <div><dt>Environment is capability</dt><dd>Repeated friction is a missing primitive, not a reason to keep stacking hacks. The same failure twice is a bug in the approach.</dd></div>
+      <div><dt>Verify the target</dt><dd>A passing command proves the mechanism ran. Observable state after the action is the evidence. I test the objective, not the wrapper.</dd></div>
+      <div><dt>Separate the layers</dt><dd>Observed, reported, inferred, unknown. Conflicts remain explicit until resolved rather than overwritten by a cleaner narrative.</dd></div>
+      <div><dt>Prefer reversibility</dt><dd>Capture baseline hashes, archive external state before notification, and keep every deployment reversible.</dd></div>
+      <div><dt>Environment is capability</dt><dd>Repeated operational friction signals a missing deterministic primitive — solve it in the harness rather than asking a model to try harder.</dd></div>
     </dl>
   </section>
 
   <footer>
     <span>© 2026 MARWAN NAILI — ALGIERS, DZ</span>
-    <a href="../">← HOME</a>
+    <span><a href="../">← HOME</a> · <a href="../feed.xml">ATOM FEED</a></span>
   </footer>
 
 </div>

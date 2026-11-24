@@ -1,77 +1,66 @@
 # Marwan Naili — Researcher
 
-Independent researcher in Algiers, Algeria. Three areas: agentic AI platforms, applied ML & evaluation, security measurement.
+Independent security & systems researcher in Algiers, Algeria (UTC+01:00).
+Three areas: agentic AI platforms, applied ML & evaluation, and security / trust-boundary measurement.
 
-Everything runs on-device. No rented GPUs, no cloud runtime dependency. That constraint is the reason the systems still function when the network doesn't.
+Core runtimes execute local-first on constrained ARM64 hardware, paired with offline SQLite stores and stateless zero-cost edge collectors where continuous observation requires a vantage point. Every finding ships with its method and boundary conditions stated.
 
 ## Quick Links
 
 - **Main site**: https://marwan-naili.me/
 - **Research record**: https://marwan-naili.me/research/
-- **Security contact**: https://marwan-naili.me/.well-known/security.txt
-- **GitHub (primary)**: https://github.com/hellbound2307
-- **GitHub (secondary)**: https://github.com/marwangpt237
+- **Paper (2026-11-07)**: https://marwan-naili.me/research/student-offer-trust-layer/
+- **Paper (2026-09-29)**: https://marwan-naili.me/research/impersonation-infrastructure-method/
+- **Security contact (RFC 9116)**: https://marwan-naili.me/.well-known/security.txt
+- **GitHub (research & security labs)**: https://github.com/marwanainaili2307-web
+- **GitHub (open tools & datasets)**: https://github.com/marwangpt237
 - **Contact**: contact@marwan-naili.me
 - **Security**: security@marwan-naili.me
 
 ## Pillars
 
 ### [A] Agentic Systems
-Platforms where a model calls tools, executes code, and runs for hours without supervision.
-Sandbox containment, plugin permission models, network allowlisting enforced below the application layer, loop detection, CI discipline.
-Key system: **Minis X** — complete agent runtime for Android (https://github.com/hellbound2307/Minis-X)
+Platforms where a model calls tools, executes code, and runs unattended inside explicit capability boundaries.
+PRoot sandbox containment, MCP plugin permission models, `LD_PRELOAD` socket allowlisting below the application layer, 7-class loop-degradation guards, and dual-spine failover.
+Key systems:
+- **Minis X** — autonomous Android agent runtime (`arm64-v8a`, Alpine PRoot sandbox, `LD_PRELOAD` netguard, encrypted vault)
+- **argon-bridge** — zero-dependency Python stdlib OpenAI-compatible inference & tool-call bridge (https://github.com/marwanainaili2307-web/argon-bridge)
 
 ### [B] Applied ML & Evaluation
-Retrieval that is allowed to say "I don't know", and evaluations that don't flatter.
-Supervised fine-tuning on constrained hardware, routing across small specialist models, adversarial needle-retrieval, hand-built gold sets.
-Key system: **CyberRAG** — retrieval arsenal with calibrated abstention (https://github.com/hellbound2307/CyberRAG)
-
-### [C] Security Measurement
-Exposure enumeration, malware and exfiltration analysis, attack-surface review.
-Passive indexes, protocol identification, static and dynamic analysis on samples already in hand.
-No exploitation, no credential testing, no state-affecting action.
-
+Retrieval calibrated to abstain when corpus coverage is absent, and evaluations built on hand-labelled gold sets.
 Key systems:
-- **ARGUS** — entity intelligence from a phone (SQLite, resolver with SAME/DIFFERENT/UNKNOWN, citation validator)
-- **PANOPTES** — cron-snapshot geospatial feed (earthquakes, flights, satellites, fires, hazards, news)
-- **DarkTortilla RAT** — reverse engineering of Telegram exfiltration channel
-- **Algeria wilayas & communes** — reproducible dataset (https://github.com/marwangpt237/algeria-wilayas)
+- **CyberRAG** — two-tier offline SQLite retrieval arsenal (keyed CVE/KEV + 1,734 WSTG/ATT&CK methodology chunks) with IDF-weighted abstention
+- **Wormlab** — parameter-scale sweep (`1B`–`70B`) establishing the quantitative capability floor of small models on cyber tasks
 
-## Method
+### [C] Security Measurement & Trust Boundaries
+Trust-boundary assessments, passive infrastructure exposure enumeration, static malware/protocol reconstruction, and authorized mobile AppSec reviews. Non-intrusive by default.
+Key systems & artifacts:
+- **ARGUS** — content-addressed SQLite entity intelligence resolver across 22 rails (`SAME / DIFFERENT / UNKNOWN`, zero LLM in verdict path, fail-closed citation gate)
+- **Argus Panoptes** — cron-snapshot OSINT & geospatial observation wire (`ADS-B`, `IODA`, `NASA VIIRS`, seismic/market feeds) at https://argus-panoptes.pages.dev
+- **DarkTortilla RAT Analysis** — offline multi-stage payload unpacking and Telegram Bot API C2 protocol reconstruction
+- **sheerid-recon** — sanitized trust-boundary recon record accompanying the student-offer assessment (https://github.com/marwanainaili2307-web/sheerid-recon)
+- **Algeria Wilayas & Communes (Law 26-06)** — reproducible bilingual dataset for all 69 wilayas (https://github.com/marwangpt237/Algeria-wilayas)
 
-1. **Verify the target** — A passing command proves the mechanism worked, never the objective. Inspect resulting state.
-2. **Keep layers apart** — Observed, reported, inferred, unknown. A subagent's claim is evidence to check, not evidence.
-3. **Smallest change** — Incremental beats elegant. Rewrite only when evidence demands it.
-4. **Method travels with result** — Procedure, timestamp, source, reproduction steps published alongside finding.
-5. **Refuse early** — No written authorization, no work.
+## Published Case Papers
 
-## In Progress
+1. **Client-trusted entitlements: the attack surface under a student-verification flow** (2026-11-07)
+   URL: https://marwan-naili.me/research/student-offer-trust-layer/
+   Maps five client-side trust boundaries (unauthenticated org enumeration, client-assembled checkout entitlement tokens, enumerable field-level rejections, self-reported device fingerprints, session/document decoupling) and their server-side fixes.
 
-- **Critical Infrastructure Exposure Census** — Passive-first measurement of Algerian critical sectors (energy, water, ports, rail, telecom). Deliverable: evidence chain observation → attribution → technology → known vulnerability → duration observable. Disclosure to responsible party + ARPCE first.
-- **Small-Model Capability Floor** — Model size swept against autonomous cyber-task fitness below single-GPU scale. Publication plan attached.
+2. **Establishing duration and linkage on a live impersonation operation** (2026-09-29)
+   URL: https://marwan-naili.me/research/impersonation-infrastructure-method/
+   Passive procedure (generator attribution, JS bundle endpoint enumeration, architectural contradiction test, edge cache-age duration inference) demonstrated on a live Algerian phishing operation.
 
 ## Disclosure Policy
 
-- Security issues acknowledged within 3 business days.
-- Publication after 90 days of silence, unless fixed.
-- Coordination with CERT-CC / ARPCE as appropriate.
-- Method paper published before raw evidence when live infrastructure is involved.
-- Evidence preserved (Wayback, CDX, hashes) before any publication.
-
-## Feeds
-
-- **Atom**: https://marwan-naili.me/feed.xml
-- **RSS**: https://marwan-naili.me/feed.xml (same file, dual-format)
-
-## License
-
-Method and research prose: CC BY 4.0.
-Code: per-repository licenses (mostly GPLv3 / MIT).
-Findings: per disclosure policy above.
+- Security correspondence acknowledged within 3 business days.
+- Public method release after remediation or 90 days of vendor silence.
+- Algerian critical-infrastructure findings routed through CERT-CC / ARPCE prior to publication.
+- Non-intrusive by default: no exploitation, credential testing, or state-modifying requests.
 
 ## Machine-Readable
 
-- **schema.org/Person**: embedded in index.html as JSON-LD
-- **security.txt**: https://marwan-naili.me/.well-known/security.txt (RFC 9116)
+- **Atom feed**: https://marwan-naili.me/feed.xml
+- **Sitemap**: https://marwan-naili.me/sitemap.xml
+- **security.txt**: https://marwan-naili.me/.well-known/security.txt
 - **robots.txt**: https://marwan-naili.me/robots.txt
-- **sitemap.xml**: https://marwan-naili.me/sitemap.xml

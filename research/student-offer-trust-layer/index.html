@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client-trusted entitlements: the attack surface under a student-verification flow — Marwan Naili</title>
+<meta name="description" content="Security assessment of a high-value consumer verification flow (student-discount eligibility). Documents the trust boundaries that make offer-fraud cheap: unauthenticated enumeration, client-trusted entitlement tokens, a single-document gate with enumerable rejections. Observed via recon and client-side analysis; the abuse chain is described to enable defense.">
+<meta name="theme-color" content="#0a0b0c">
+<meta property="og:title" content="Client-trusted entitlements: the attack surface under a student-verification flow">
+<meta property="og:description" content="Trust-boundary assessment: unauthenticated org enumeration, client-trusted offer tokens, and a single-document gate with structured rejections.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://marwan-naili.me/research/student-offer-trust-layer/">
+<meta property="og:image" content="https://marwan-naili.me/og-image.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a0b0c'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%235ee6b0' font-family='monospace'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <h1>Client-trusted entitlements: the attack surface under a student-verification flow</h1>
+      <p class="role">SECURITY ASSESSMENT · TRUST-BOUNDARY ANALYSIS · OFFER-FRAUD SURFACE</p>
+      <p class="status"><span class="dot"></span>ALGIERS, DZ · UTC+01:00 · 2026-11-07</p>
+    </div>
+    <nav class="nav">
+      <a href="../">RESEARCH</a>
+      <a href="#surface">SURFACE</a>
+      <a href="#chain">ABUSE CHAIN</a>
+      <a href="#mitigations">FIXES</a>
+      <a href="#boundary">BOUNDARY</a>
+    </nav>
+  </header>
+
+  <section>
+    <p class="intro">A student-discount eligibility check is, on paper, a strong control: prove enrollment, get a discount. In practice the control resolves to questions the <b>client</b> answers about itself, and the weakness is not in the answers but in <b>where the system decides to stop trusting the client</b>. This record maps that boundary — the layer that turns "underground offer-fraud" from a mystery into a sequence of design decisions, each one fixable. The provider and verifier are not named in code here; the findings are the general shape of the failure, observed on a live production flow.</p>
+    <dl class="defs">
+      <div><dt>Status</dt><dd>Live at time of writing. Findings are design-level and reproducible from the public client surface. Disclosure posture at the end.</dd></div>
+      <div><dt>Method</dt><dd>Unauthenticated endpoint probing, client-library reads, observed structured responses, and static analysis of a collected client-side artifact. No forged document; no obtained offer; no token value is reproduced.</dd></div>
+    </dl>
+  </section>
+
+  <section id="why">
+    <p class="section-label">1 — WHY OFFER-FRAUD LOOKS MAGICAL (AND ISN'T)</p>
+    <div class="panel">
+      <p>Underground communities trade "verified" high-value offer redemptions as if they were an exploit. The mystique is the interesting part: none of it requires a novel vulnerability. It requires a flow whose <b>trust decisions are placed on the client side of the line</b>, observed and recomposed. The claims below rest on observations, not on speculation about what a fraud actor does — the mechanism is what the code allows.</p>
+      <ul class="bullets">
+        <li><b>Enumeration</b><span>Can an anonymous party enumerate the eligible universe and read the gate's exact structure?</span></li>
+        <li><b>Entitlement</b><span>Who issues the thing that grants the discount — the server, or can the client assemble one?</span></li>
+        <li><b>Verification</b><span>Is the eligibility check a hard attestation, or a comparison the client can iterate against using its own rejections?</span></li>
+        <li><b>Anti-automation</b><span>Is the anti-bot layer something the server attests, or something the client reports about itself?</span></li>
+      </ul>
+      <p>Each question is a trust boundary. The findings section records, for each, which side of the boundary the live system stands on.</p>
+    </div>
+  </section>
+
+  <section id="surface">
+    <p class="section-label">2 — THE SURFACE</p>
+    <div class="work work--stack">
+
+      <article class="project">
+        <h3>2.1 Unauthenticated organization enumeration</h3>
+        <span class="tag">observed</span>
+        <p>The verifier's organization-search endpoint returns institution names and identifiers <b>without authentication</b> — filterable by name, country, type, tags, and account. No session, no rate token, no origin restriction observed.</p>
+        <p>Consequence: the "eligible institution" universe is a public catalogue. An attacker pre-resolves the institution ID for any target school before touching the verification form, removing the only lookup step that looks like friction. What should be a server-side, account-scoped join is an open directory.</p>
+        <p class="meta">UNAUTHENTICATED ENUMERATION · ORGANIZATION-SEARCH · CONFIG DISCLOSURE</p>
+      </article>
+
+      <article class="project">
+        <h3>2.2 Client-trusted entitlement tokens in the checkout RPC</h3>
+        <span class="tag">highest severity</span>
+        <p>A collected client-side browser extension rewrites the retailer's checkout request to substitute a <b>hardcoded offer token</b> into the entitlement field of the purchase payload. The token grants the discounted (effectively free) subscription tier and is assembled <b>entirely client-side</b>. The request-rewrite is a trust-boundary violation in the strict sense: the server honors an entitlement the client supplied about itself.</p>
+        <p>Whether the server performs any cross-check is beside the point here — the design permits a synthetic token to reach the redemption path, and the barrier to doing so is a single client payload field. This is the finding that explains the underground market: <b>the discount redeem can be detached from the eligibility check</b> when the entitlement is client-assembled.</p>
+        <p class="meta">TRUST-BOUNDARY VIOLATION · CLIENT-SUPPLIED ENTITLEMENT · CHECKOUT RPC REWRITE</p>
+      </article>
+
+      <article class="project">
+        <h3>2.3 A single-document gate with enumerable rejections</h3>
+        <span class="tag">observed</span>
+        <p>Eligibility converges on one evidence upload, and the rejection channel returns <b>machine-readable reason codes</b> that name the exact failing field — a missing document date, a first-name mismatch — rather than a closed verdict. A control that reports which field failed is a control that teaches the attacker which field to change.</p>
+        <p>Consequence: iteration is cheap and deterministic. Each rejection is a free hint; the remaining question is never "what is wrong," it is "which field do I fix next." This converts a security gate into a checklist the attacker completes against the system's own feedback.</p>
+        <p class="meta">STRUCTURED REJECTIONS · FEATURE-SPECIFIC ERRORS · ITERATION SURFACE</p>
+      </article>
+
+      <article class="project">
+        <h3>2.4 Client-side anti-automation</h3>
+        <span class="tag">observed</span>
+        <p>The two anti-bot layers — a turnstile challenge and a device fingerprint — are both <b>client-generated inputs</b>. The fingerprint is a string the client computes and submits about itself; the challenge is solved in the same browser session that submits. Driving a real, scriptable browser through the flow is sufficient to produce both.</p>
+        <p>Consequence: the anti-automation boundary sits on the wrong side of the line. It raises the cost for naive scripts but not for a headed session — which is precisely why offer-fraud scales despite the controls existing.</p>
+        <p class="meta">CLIENT-SIDE ATTESTATION · FINGERPRINT AS SELF-REPORT · TURNSTILE IN-SESSION</p>
+      </article>
+
+      <article class="project">
+        <h3>2.5 Session/document separation</h3>
+        <span class="tag">observed</span>
+        <p>The verification session and the evidence document are independent inputs. The reviewer compares the form's identity fields against the document's identity, and the mismatch itself is returned as a named reason. This is a <b>comparison, not an attestation</b>: the document is never bound to the session at provisioning, so the door is open to substituting evidence that belongs to one identity under a form controlled by another.</p>
+        <p class="meta">SESSION/DOCUMENT DECOUPLING · IDENTITY SUBSTITUTION SURFACE</p>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="chain">
+    <p class="section-label">3 — THE ABUSE CHAIN (DESCRIBED FOR DEFENSE)</p>
+    <div class="panel">
+      <p>The following is the recomposed sequence a fraud actor uses, assembled from the observations above. It is stated abstractly so the defender sees the shape, not a script.</p>
+      <ol class="bullets">
+        <li><b>Enumerate</b><span>Resolve the eligible-universe and the gate's structure from the anonymous endpoints (2.1).</span></li>
+        <li><b>Provision</b><span>Create or acquire a disposable account and open a verification session for a chosen program.</span></li>
+        <li><b>Present identity</b><span>Fill the form — either the actor's own identity with an obtained or forged document, or a substituted identity under a controlled form field (2.5).</span></li>
+        <li><b>Clear the bots</b><span>Solve the challenge and submit the self-reported fingerprint inside the session (2.4).</span></li>
+        <li><b>Iterate on the document</b><span>Upload evidence, read the structured rejection, fix the named field, resubmit (2.3).</span></li>
+        <li><b>Redeem</b><span>Pass review and claim the discount — or detach the entitlement entirely and inject the token at checkout (2.2).</span></li>
+      </ol>
+      <p>Notice that nothing in the chain is an unknown exploit. It is the composition of <b>five trust boundaries placed on the client side</b>. The chain is strong because the boundaries align; closing any two of them raises the fraud cost past the point where it is worth automating.</p>
+    </div>
+  </section>
+
+  <section id="mitigations">
+    <p class="section-label">4 — WHAT CLOSES IT</p>
+    <div class="panel">
+      <ul class="bullets">
+        <li><b>Authenticate enumeration</b><span>Scope organization search behind a signed request, rate-limit it, and stop returning program/account configuration to anonymous clients.</span></li>
+        <li><b>Server-issued entitlements</b><span>The terminal fix: offer tokens must be <b>issued by the server</b>, bound to account, SKU and entitlement, single-use, and validated server-side. A client-supplied entitlement field is rejected outright.</span></li>
+        <li><b>Document forensics + dedup</b><span>Template/layout and date-consistency checks, EXIF/history inspection, and a document hash index across sessions to kill the resubmit-and-iterate loop and the substitution vector.</span></li>
+        <li><b>Bind session to evidence</b><span>Provision the verification session against the document's PII at intake, not at review, so the form identity and the document cannot be decoupled later.</span></li>
+        <li><b>Server-attested device</b><span>Replace the client-generated fingerprint with a server-signed attestation so "self-reported device" stops being an accepted input.</span></li>
+      </ul>
+      <p>Each observation has a single corresponding fix. None of them requires a platform redesign — they are placement decisions: move the trust checks to the side of the line that the attacker does not control.</p>
+    </div>
+  </section>
+
+  <section id="limits">
+    <p class="section-label">5 — LIMITS</p>
+    <div class="panel">
+      <ul class="bullets">
+        <li><b>Design-level, not market-level</b><span>The findings describe what the client surface permits. No claim is made about the actual volume of redeemed fraudulent offers — that number belongs to provider telemetry, not to this method.</span></li>
+        <li><b>One flow, one verifier</b><span>Observed on a single high-value program. The failure shape is likely shared across programs on the same verifier, but that is an inference, stated as such.</span></li>
+        <li><b>Token semantics unverified</b><span>Whether the injected entitlement token is validated server-side by signature, scope, or not at all is <b>unverified</b> — the observed fact is only that the client can assemble and submit it. Server-side behavior would require provider records outside this boundary.</span></li>
+        <li><b>No server-side data accessed</b><span>Everything recorded is client-observable. No provider or verifier backend was touched.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="boundary">
+    <p class="section-label">6 — BOUNDARY</p>
+    <div class="panel">
+      <p>What was not done, stated explicitly because it is the part that decides whether this is an assessment or an incident:</p>
+      <ul class="bullets">
+        <li><b>No forged document</b><span>No date, name, or metadata was synthesized onto any evidence.</span></li>
+        <li><b>No obtained offer or subscription</b><span>No discount was redeemed, and no synthetic entitlement was used against a live account for gain.</span></li>
+        <li><b>No runnable token published</b><span>The collected artifact's mechanism is documented; its concrete token values are redacted and do not appear in any published form.</span></li>
+        <li><b>No third-party identity used</b><span>No real person's document or name was packaged against another identity for publication or gain.</span></li>
+        <li><b>No mass automation</b><span>No bot, scraper, or submission loop was built against the verifier or the retailer.</span></li>
+      </ul>
+      <p>The operating rule: the record reads what the client publishes about its own trust decisions, and stops at the door where gaining an entitlement requires forging evidence or redeeming a synthetic token.</p>
+    </div>
+  </section>
+
+  <section>
+    <p class="section-label">7 — WHY PUBLISH THIS</p>
+    <div class="panel">
+      <p>The underground market for these redemptions does not rest on a zero-day. It rests on the fact that the trust boundaries are invisible until someone names them. A fraud actor and a defender reading the same client see the same five boundaries; the defender is the one who recognises that each is a placement decision and moves it. That recognition — "the discount can be detached from the check because the entitlement is client-assembled" — is the transferable result, and it generalizes far past this one program: any flow where the client supplies its own entitlement, enumerates its own universe, and reads its own rejection reasons has the same failure shape.</p>
+      <p>The deliverable is not "a discount flow can be abused," which is unremarkable. It is the named list of five boundaries and their five fixes, so the next verifier can be examined against the same checklist in an afternoon.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 MARWAN NAILI — ALGIERS, DZ</span>
+    <a href="../">← RESEARCH</a>
+  </footer>
+
+</div>
+</body>
+</html>
