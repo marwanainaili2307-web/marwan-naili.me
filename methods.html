@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Methods — Marwan Naili</title>
+<meta name="theme-color" content="#07090b"><meta property="og:title" content="Methods — Marwan Naili"><meta property="og:description" content="Field-tested methods for $0 agent fleets, edge deploys, security measurement, and Telegram commerce. Free lures, paid playbooks."><meta property="og:image" content="https://marwan-naili.me/og-image.svg"><link rel="canonical" href="https://marwan-naili.me/methods.html"><meta name="description" content="Methods proven in a live $0 fleet: evidence discipline, agent architecture, Wrangler-free deploys, anti-patterns, recon checklist, Telegram money path.">
+<style>
+:root{--bg:#07090b;--panel:#0d1114;--line:#1c242a;--ink:#e8ecec;--dim:#93a1a8;--acc:#37e0a0;--acc2:#ffb454;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(900px 500px at 85% -10%,rgba(55,224,160,.09),transparent 60%),radial-gradient(700px 420px at -10% 30%,rgba(255,180,84,.05),transparent 60%);pointer-events:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-family:var(--mono);font-size:13px}
+nav .logo{color:var(--ink);text-decoration:none;font-weight:700;letter-spacing:.04em}nav .logo b{color:var(--acc)}
+nav .links a{color:var(--dim);text-decoration:none;margin-left:22px}nav .links a:hover{color:var(--acc)}
+.hero{padding:72px 0 56px;border-bottom:1px solid var(--line)}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--acc);text-transform:uppercase}
+h1{font-size:clamp(38px,6.5vw,68px);line-height:1.04;letter-spacing:-.02em;margin:18px 0 20px;font-weight:800}
+h1 .thin{color:var(--dim);font-weight:300}h1 .hl{color:var(--acc)}
+.lede{font-size:clamp(17px,2.2vw,20px);color:#c6d0d4;max-width:760px}
+.lede b{color:var(--ink)}
+.cta{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{font-family:var(--mono);font-size:13px;padding:12px 20px;border-radius:8px;text-decoration:none;border:1px solid var(--line);color:var(--ink)}
+.btn.primary{background:var(--acc);color:#04120b;border-color:var(--acc);font-weight:700}
+.btn:hover{border-color:var(--acc);color:var(--acc)}.btn.primary:hover{color:#04120b;filter:brightness(1.08)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:44px 0 0}
+.stat{background:var(--panel);padding:20px}.stat .v{font-family:var(--mono);font-size:15px;color:var(--acc);font-weight:700}
+.stat .l{font-size:12px;color:var(--dim);letter-spacing:.14em;text-transform:uppercase;margin-top:4px}
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:36px}
+.sec-head .no{font-family:var(--mono);color:var(--acc);font-size:13px}
+h2{font-size:clamp(26px,3.6vw,36px);letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:rgba(55,224,160,.45);transform:translateY(-2px)}
+.card .tag{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--acc2);text-transform:uppercase}
+.card h3{font-size:20px;margin:10px 0 10px}
+.card p{color:var(--dim);font-size:15px}
+.chips{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:#b9c6cb;border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.badge{font-family:var(--mono);font-size:10.5px;color:#04120b;background:var(--acc);border-radius:4px;padding:2px 7px;font-weight:700;vertical-align:2px;margin-left:8px}
+.badge.res{background:var(--acc2)}
+.method{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.method .card h3{font-size:16px}.method .n{font-family:var(--mono);color:var(--acc);font-size:13px}
+.term{background:#050708;border:1px solid var(--line);border-radius:14px;padding:22px 24px;font-family:var(--mono);font-size:13.5px;line-height:1.9;color:#b9c6cb;overflow-x:auto}
+.term .p{color:var(--acc)}.term .c{color:#5c6b72}.term .o{color:var(--acc2)}
+.contact{display:grid;grid-template-columns:1.2fr .8fr;gap:36px}@media(max-width:760px){.contact{grid-template-columns:1fr}nav .links{display:none}}
+.contact p{color:var(--dim)}.contact a{color:var(--acc);text-decoration:none}
+ul.plain{list-style:none;color:var(--dim);font-size:15px}ul.plain li{padding:9px 0;border-bottom:1px dashed var(--line)}ul.plain b{color:var(--ink)}
+footer{padding:34px 0 48px;font-family:var(--mono);font-size:12px;color:#5c6b72;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+.mcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:30px;margin-bottom:18px}
+.mcard .tag{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--acc2);text-transform:uppercase}
+.mcard h3{font-size:24px;margin:10px 0 14px;letter-spacing:-.01em}
+.mcard p{color:var(--dim);margin-bottom:12px;max-width:820px}.mcard p b{color:var(--ink)}
+.mcard .row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}@media(max-width:760px){.mcard .row{grid-template-columns:1fr}}
+.mcard .box{border:1px dashed var(--line);border-radius:10px;padding:16px}.mcard .box h4{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin-bottom:8px}
+.mcard .box.paid h4{color:var(--acc2)}.mcard .box p{font-size:14.5px;margin:0}
+.price{font-family:var(--mono);color:var(--acc);font-size:22px;font-weight:700}
+.note{border:1px solid rgba(255,180,84,.4);border-radius:12px;padding:18px 22px;color:var(--dim);margin:26px 0}.note b{color:var(--acc2)}
+ol.check{color:var(--dim);padding-left:22px;max-width:820px}ol.check li{padding:5px 0}ol.check b{color:var(--ink)}
+table.anti{width:100%;border-collapse:collapse;font-size:14.5px}table.anti td{padding:10px 12px;border-bottom:1px dashed var(--line);color:var(--dim);vertical-align:top}table.anti td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}@media(max-width:640px){table.anti td:first-child{white-space:normal}}
+</style></head><body><div class="wrap">
+<nav><a class="logo" href="/">marwan<b>_</b>naili</a><div class="links"><a href="/#pillars">pillars</a><a href="/#systems">systems</a><a href="/methods.html">methods</a><a href="/research/">research ↗</a><a href="#waitlist">waitlist</a></div></nav>
+<header class="hero">
+<div class="kicker">Methods · Proven in production, priced honestly</div>
+<h1>Methods that survived<br><span class="hl">contact with reality.</span></h1>
+<p class="lede">Six methods below are free and complete enough to use. They come from a live fleet running on <b>zero paid rails</b> — an ARM phone, free tiers, and edge workers — where every technique either worked under load or got written into the anti-pattern list.</p>
+<p class="lede" style="margin-top:14px">The paid playbooks go further: full recipes, production code, and the failure modes. <b>Honest scope:</b> these methods are proven in my own systems. Revenue from selling them is not yet proven — you would be buying engineering, not a guru's income screenshot.</p>
+<div class="cta"><a class="btn primary" href="#free">Read the free methods ↓</a><a class="btn" href="#paid">Paid playbooks</a></div>
+<div class="stats">
+<div class="stat"><div class="v">107</div><div class="l">catalogued methods</div></div>
+<div class="stat"><div class="v">$0</div><div class="l">paid rails in the fleet</div></div>
+<div class="stat"><div class="v">observed</div><div class="l">every claim labeled</div></div>
+<div class="stat"><div class="v">crypto</div><div class="l">accepted, no KYC</div></div>
+</div></header>
+<section id="free"><div class="sec-head"><span class="no">01</span><h2>Free methods</h2></div>
+<article class="mcard"><div class="tag">Method 01 · Free · Operating discipline</div><h3>Evidence discipline: Observed / Reported / Inferred / Unknown</h3>
+<p><b>Problem.</b> Agent systems lie by compression. A subagent says &ldquo;done&rdquo;, a deploy returns exit 0, a dashboard shows green — and three different kinds of claim get flattened into one confident sentence. Decisions made on that sentence are how fleets rot quietly.</p><p><b>Mechanism.</b> Every claim that matters carries a label. <b>Observed</b>: measured directly, with the probe named. <b>Reported</b>: someone or some doc said it. <b>Inferred</b>: deduced, mechanism stated. <b>Unknown</b>: explicitly not tested. The companion rule: verify post-state, never exit codes — inspect the thing the operation was supposed to change.</p>
+<div class="row"><div class="box"><h4>Evidence</h4><p>Observed in production: a silent model fallback was caught only because served-model identity was checked instead of trusting HTTP 200. A &ldquo;successful&rdquo; deploy with nothing running was caught the same way. Both would have passed a green-badge review.</p></div>
+<div class="box paid"><h4>Paid version adds</h4><p>The full claim-labeling protocol: probe design, negative controls, how to audit a subagent's report in minutes, and the checklist I run before believing any &ldquo;done&rdquo;.</p></div></div></article><article class="mcard"><div class="tag">Method 02 · Free · Agent architecture</div><h3>Heartbeat / Muscle / Memory: never put the brain in the container</h3>
+<p><b>Problem.</b> Most $0 agent stacks die the same death: state, queue, and identity live inside one disposable compute container. The container rolls over, the account gets limited, the tunnel drops — and the agent doesn't degrade, it evaporates.</p><p><b>Mechanism.</b> Split three roles. <b>Heartbeat</b>: an always-on edge layer holding sessions, queues, watchers, and routing — small, boring, durable. <b>Muscle</b>: disposable compute that dials <i>outbound</i> to the heartbeat and executes tools; it can die hourly and nothing is lost. <b>Memory</b>: a vault replicated across independent stores, so no single ban or expiry erases the agent. The rule that makes it work: <b>the brain never lives in the muscle.</b></p>
+<div class="row"><div class="box"><h4>Evidence</h4><p>Observed: this split has run my fleet through container rollovers, quota walls, and dead tunnels since November 2026. A dead muscle costs one container and a reconnect — sessions, queues, and memory survive untouched.</p></div>
+<div class="box paid"><h4>Paid version adds</h4><p>The complete $0 Agent Fleet Playbook: reference architecture, queue/watcher patterns, compaction that survives 250-step loops, failover lanes, and the anti-patterns that kill fleets — with the exact shapes I run.</p></div></div></article><article class="mcard"><div class="tag">Method 03 · Free teaser · Edge deploy</div><h3>Deploy Cloudflare Workers without Wrangler</h3>
+<p><b>Problem.</b> Wrangler assumes a normal dev machine: glibc, x86/arm64 binaries, a package manager that works. On constrained hardware — an ARM phone running Alpine in PRoot, for example — the official toolchain simply does not run. Most people conclude the platform is closed to them. It isn't.</p><p><b>Mechanism.</b> The Workers API is plain HTTPS. A deploy is a multipart upload: script part, metadata part with bindings, <span style='font-family:var(--mono)'>keep_bindings</span> so secrets and storage survive redeploys. A few dozen lines of Python with the standard library replace the whole CLI — from hardware Wrangler refuses to run on. The shape is simple; the gotchas are in binding preservation, migration tags on Durable Objects, and verifying the deployed bundle actually contains your change.</p>
+<div class="row"><div class="box"><h4>Evidence</h4><p>Observed 2026-12-19: production bots redeployed multiple times in one day via this path — health verified, bindings intact, rollback bundle kept. Zero paid tooling, zero rented machines.</p></div>
+<div class="box paid"><h4>Paid version adds</h4><p>The CF Deploy Kit: tested deploy script, binding/secret handling, Durable Object migration safety, bundle-content verification, and rollback procedure — the code, not just the idea.</p></div></div></article><article class="mcard"><div class="tag">Method 04 · Free · Anti-patterns</div><h3>What not to do: field-tested failures</h3>
+<p><b>Problem.</b> Tutorials list what works. Nobody publishes the expensive list of what <i>doesn't</i> — so every builder pays the same tuition. These are failures I measured, not opinions.</p>
+<table class="anti">
+<tr><td>Brain inside muscle</td><td>One container dies, the whole agent loses state. Split heartbeat from compute (Method 02).</td></tr>
+<tr><td>Trusting &ldquo;done&rdquo;</td><td>Subagents and CI report success with nothing running. Verify observable post-state.</td></tr>
+<tr><td>Idle polling</td><td>One-second health polls burned an entire free-tier request quota and took two accounts down. Poll on change, or every 30 minutes.</td></tr>
+<tr><td>Daily-quota CLI in the loop</td><td>A quota-limited agent CLI inside an autonomous loop burned its allowance in six steps.</td></tr>
+<tr><td>Optimizing the wrong limit</td><td>Tuning phone RAM while the real constraints were cloud tokens and egress.</td></tr>
+<tr><td>Echoing secrets</td><td>One pasted token in a transcript is a permanent leak. Reference credentials by name, never by value.</td></tr>
+<tr><td>Executing untrusted code</td><td>Cloning and running unknown repos for bounty hunting is how the hunter becomes the target.</td></tr>
+</table>
+<div class="row"><div class="box"><h4>Evidence</h4><p>Each row cost real downtime or quota in my own fleet between Nov–Dec 2026. The polling row alone produced a full quota-exhaustion outage.</p></div>
+<div class="box paid"><h4>Paid version adds</h4><p>The complete anti-pattern catalogue with the mechanism behind each failure and the replacement pattern that fixed it.</p></div></div></article><article class="mcard"><div class="tag">Method 05 · Free · Security measurement</div><h3>The 60-minute recon checklist (defensive cut)</h3>
+<p><b>Problem.</b> First contact with an unfamiliar system — an APK, a web bundle, an API — usually means downloading everything and guessing. On metered bandwidth that is slow, expensive, and noisy. Measurement should be maximum information per byte, and passive before active.</p>
+<ol class="check">
+<li><b>Identify the format</b> before touching anything: APK, bundle, repo, API.</li>
+<li><b>Cheapest probe first</b>: a 1-byte range request returns total size and existence in ~200 bytes, even when HEAD is blocked.</li>
+<li><b>Pull only the bytes you need</b>: read the archive directory, extract one entry — a full app inventory in two requests instead of a 12&nbsp;MB download.</li>
+<li><b>Parse, don't guess</b>: string pools and manifests state endpoints and permissions plainly.</li>
+<li><b>Map the exported surface</b> and the authorization model from static evidence.</li>
+<li><b>Negative control</b> before any enumeration claim — prove the oracle distinguishes before trusting it.</li>
+<li><b>Tag every claim</b> Observed / Reported / Inferred, and write down what you did <i>not</i> test.</li>
+<li><b>Report</b> impact → evidence → fix → verification step, to the owner first.</li>
+</ol>
+<div class="row"><div class="box"><h4>Evidence</h4><p>Observed: an 11.9&nbsp;MB APK fully inventoried in 2 requests; targeted extraction at 1.33% of full-download bandwidth. This is the opening hour of every audit I run.</p></div>
+<div class="box paid"><h4>Paid version adds</h4><p>APK Recon in 1% Bandwidth: the full playbook — range extraction tooling, string-pool parsing, endpoint/secret triage, oracle testing, and report templates.</p></div></div></article><article class="mcard"><div class="tag">Method 06 · Free case study · Telegram commerce</div><h3>A Telegram bot money path with zero payment rails</h3>
+<p><b>Problem.</b> A bot with users in Algeria and a builder with no card, no Stripe, no PayPal, no KYC anywhere. The standard answer — &ldquo;integrate a payment processor&rdquo; — is a dead end. The product still needs a Pro tier that someone can actually buy.</p><p><b>Mechanism.</b> Stack three rails that already exist. <b>Telegram Stars</b>: in-bot invoice, no provider token, automatic activation on the payment webhook. <b>Flexy</b>: local carrier credit transfer to a phone number, screenshot proof, one-tap admin approval. <b>Bring-your-own-pollen</b>: users connect their own AI credit balance via device flow, so generation costs them, not the house — with a developer-earnings markup on top. Each rail covers a user the others can't reach.</p>
+<div class="row"><div class="box"><h4>Evidence</h4><p>Observed 2026-12-19, same day: device-flow connect tested end-to-end, Flexy proof → approval → Pro activation verified in production, app submitted to a public AI app directory. Honest scope: the rails work; revenue is not yet proven — that part is still being earned.</p></div>
+<div class="box paid"><h4>Paid version adds</h4><p>The Telegram Bot Money Kit: Stars invoice + webhook handling, Flexy proof/approval flow, BYOP device-flow integration, plan/limit design, and funnel analytics — production code shapes, not screenshots.</p></div></div></article>
+</section>
+<section id="paid"><div class="sec-head"><span class="no">02</span><h2>Paid playbooks</h2></div>
+<div class="grid"><div class="card"><div class="tag">In production</div><h3>$0 Agent Fleet Playbook</h3><p>Heartbeat/Muscle/Memory architecture, queues, watchers, compaction, failover — run an agent fleet on free tiers without it evaporating.</p><p style="margin-top:14px"><span class="price">$39</span></p></div><div class="card"><div class="tag">In production</div><h3>Cloudflare Deploy Kit</h3><p>Deploy Workers from anywhere with plain HTTPS: bindings, secrets, DO migration safety, verification, rollback. Code included.</p><p style="margin-top:14px"><span class="price">$24</span></p></div><div class="card"><div class="tag">In production</div><h3>APK Recon in 1% Bandwidth</h3><p>Static mobile analysis on metered connections: range extraction, string pools, endpoint mapping, oracle tests, reporting.</p><p style="margin-top:14px"><span class="price">$59</span></p></div><div class="card"><div class="tag">In production</div><h3>Supply-Chain Bounty Sniper</h3><p>Defensive auditing of CI/workflow exposure: static triage at scale, false-positive gates, responsible reporting. Audit framing throughout.</p><p style="margin-top:14px"><span class="price">$79</span></p></div><div class="card"><div class="tag">In production</div><h3>Telegram Bot Money Kit</h3><p>Stars + Flexy + bring-your-own-credit: a complete Pro-tier money path for builders with no payment rails.</p><p style="margin-top:14px"><span class="price">$39</span></p></div></div>
+<div class="note"><b>In production.</b> These are being packaged now from the working catalogue. Join the waitlist and you get launch pricing and first access — no payment taken until a product actually ships.</div>
+</section>
+<section id="waitlist"><div class="sec-head"><span class="no">03</span><h2>Waitlist &amp; contact</h2></div>
+<div class="contact"><div><p style="color:var(--dim)">Tell me which playbook you want. Crypto accepted at launch; no card, no KYC, no funnel theatre.</p>
+<div class="cta"><a class="btn primary" href="https://t.me/Mr1labs">Telegram @Mr1labs ↗</a><a class="btn" href="mailto:security@marwan-naili.me?subject=Methods%20waitlist">security@marwan-naili.me</a></div></div>
+<ul class="plain">
+<li><b>Free</b> — the six methods above, no email gate</li>
+<li><b>Paid</b> — full recipes + production code, launch pricing for waitlist</li>
+<li><b>Proof standard</b> — observed in a live fleet, labeled as such</li>
+<li><b>Security work</b> — defensive framing, owner-first disclosure</li>
+</ul></div></section>
+<footer><span>marwan-naili.me · Algiers</span><span>method + result, published together</span></footer>
+</div></body></html>
