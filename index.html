@@ -1,554 +1,105 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Marwan Naili — Researcher · Agentic Systems, Applied ML, Security</title>
-<meta name="description" content="Independent researcher in Algiers, Algeria. Agentic AI platforms, applied ML and evaluation, trust-boundary and exposure measurement. Local-first runtimes; every finding ships with its method.">
-<meta name="theme-color" content="#0a0b0c">
-<meta name="author" content="Marwan Naili">
-<meta property="og:title" content="Marwan Naili — Researcher">
-<meta property="og:description" content="Agentic AI systems, applied ML and evaluation, security measurement. Algiers, Algeria.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://marwan-naili.me/">
-<meta property="og:image" content="https://marwan-naili.me/og-image.svg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Marwan Naili — Researcher">
-<meta name="twitter:description" content="Agentic AI systems, applied ML and evaluation, security measurement. Algiers, Algeria.">
-<meta name="twitter:image" content="https://marwan-naili.me/og-image.svg">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Marwan Naili",
-  "url": "https://marwan-naili.me/",
-  "image": "https://marwan-naili.me/og-image.svg",
-  "sameAs": [
-    "https://github.com/marwanainaili2307-web",
-    "https://github.com/marwangpt237"
-  ],
-  "jobTitle": "Independent Security & Systems Researcher",
-  "worksFor": {
-    "@type": "Organization",
-    "name": "Independent"
-  },
-  "location": {
-    "@type": "Place",
-    "name": "Algiers, Algeria"
-  },
-  "knowsAbout": [
-    "Agentic AI Systems",
-    "Applied Machine Learning",
-    "Security Measurement",
-    "Trust-Boundary Analysis",
-    "OSINT",
-    "Reverse Engineering",
-    "Android Security",
-    "RAG Systems",
-    "Model Evaluation"
-  ],
-  "description": "Independent researcher in Algiers, Algeria. Agentic AI platforms, applied ML and evaluation, trust-boundary and exposure measurement. Local-first runtimes; every finding ships with its method."
-}
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a0b0c'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%235ee6b0' font-family='monospace'%3EM%3C/text%3E%3C/svg%3E">
-<link rel="alternate" type="application/atom+xml" title="Research Notes (Atom)" href="/feed.xml">
-<link rel="stylesheet" href="/style.css">
-</head>
-<body>
-<div class="wrap">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marwan Naili — Agentic Systems · Applied ML · Security</title>
+<meta name="theme-color" content="#07090b"><meta property="og:title" content="Marwan Naili — Researcher"><meta property="og:description" content="Agentic systems, applied ML, security measurement. Local-first; method ships with result."><meta property="og:image" content="https://marwan-naili.me/og-image.svg"><link rel="canonical" href="https://marwan-naili.me/"><meta name="description" content="Independent researcher in Algiers. I build systems that run unattended — and measure what they inherit.">
+<style>
+:root{--bg:#07090b;--panel:#0d1114;--line:#1c242a;--ink:#e8ecec;--dim:#93a1a8;--acc:#37e0a0;--acc2:#ffb454;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(900px 500px at 85% -10%,rgba(55,224,160,.09),transparent 60%),radial-gradient(700px 420px at -10% 30%,rgba(255,180,84,.05),transparent 60%);pointer-events:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-family:var(--mono);font-size:13px}
+nav .logo{color:var(--ink);text-decoration:none;font-weight:700;letter-spacing:.04em}nav .logo b{color:var(--acc)}
+nav .links a{color:var(--dim);text-decoration:none;margin-left:22px}nav .links a:hover{color:var(--acc)}
+.hero{padding:72px 0 56px;border-bottom:1px solid var(--line)}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--acc);text-transform:uppercase}
+h1{font-size:clamp(38px,6.5vw,68px);line-height:1.04;letter-spacing:-.02em;margin:18px 0 20px;font-weight:800}
+h1 .thin{color:var(--dim);font-weight:300}h1 .hl{color:var(--acc)}
+.lede{font-size:clamp(17px,2.2vw,20px);color:#c6d0d4;max-width:760px}
+.lede b{color:var(--ink)}
+.cta{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{font-family:var(--mono);font-size:13px;padding:12px 20px;border-radius:8px;text-decoration:none;border:1px solid var(--line);color:var(--ink)}
+.btn.primary{background:var(--acc);color:#04120b;border-color:var(--acc);font-weight:700}
+.btn:hover{border-color:var(--acc);color:var(--acc)}.btn.primary:hover{color:#04120b;filter:brightness(1.08)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:44px 0 0}
+.stat{background:var(--panel);padding:20px}.stat .v{font-family:var(--mono);font-size:15px;color:var(--acc);font-weight:700}
+.stat .l{font-size:12px;color:var(--dim);letter-spacing:.14em;text-transform:uppercase;margin-top:4px}
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:36px}
+.sec-head .no{font-family:var(--mono);color:var(--acc);font-size:13px}
+h2{font-size:clamp(26px,3.6vw,36px);letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:rgba(55,224,160,.45);transform:translateY(-2px)}
+.card .tag{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--acc2);text-transform:uppercase}
+.card h3{font-size:20px;margin:10px 0 10px}
+.card p{color:var(--dim);font-size:15px}
+.chips{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:#b9c6cb;border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.badge{font-family:var(--mono);font-size:10.5px;color:#04120b;background:var(--acc);border-radius:4px;padding:2px 7px;font-weight:700;vertical-align:2px;margin-left:8px}
+.badge.res{background:var(--acc2)}
+.method{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.method .card h3{font-size:16px}.method .n{font-family:var(--mono);color:var(--acc);font-size:13px}
+.term{background:#050708;border:1px solid var(--line);border-radius:14px;padding:22px 24px;font-family:var(--mono);font-size:13.5px;line-height:1.9;color:#b9c6cb;overflow-x:auto}
+.term .p{color:var(--acc)}.term .c{color:#5c6b72}.term .o{color:var(--acc2)}
+.contact{display:grid;grid-template-columns:1.2fr .8fr;gap:36px}@media(max-width:760px){.contact{grid-template-columns:1fr}nav .links{display:none}}
+.contact p{color:var(--dim)}.contact a{color:var(--acc);text-decoration:none}
+ul.plain{list-style:none;color:var(--dim);font-size:15px}ul.plain li{padding:9px 0;border-bottom:1px dashed var(--line)}ul.plain b{color:var(--ink)}
+footer{padding:34px 0 48px;font-family:var(--mono);font-size:12px;color:#5c6b72;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+</style></head><body><div class="wrap">
+<nav><a class="logo" href="#">marwan<b>_</b>naili</a><div class="links"><a href="#pillars">pillars</a><a href="#systems">systems</a><a href="#method">method</a><a href="/research/">research ↗</a><a href="#contact">contact</a></div></nav>
 
-  <header>
-    <div>
-      <h1>Marwan Naili</h1>
-      <p class="role">RESEARCHER — AGENTIC SYSTEMS / APPLIED ML / SECURITY MEASUREMENT</p>
-      <p class="status"><span class="dot"></span>ALGIERS, DZ · UTC+01:00 · UPDATED 2026-11</p>
-    </div>
-    <nav class="nav">
-      <a href="#papers">PAPERS</a>
-      <a href="#pillars">PILLARS</a>
-      <a href="#work">SYSTEMS</a>
-      <a href="#method">METHOD</a>
-      <a href="research/">RESEARCH</a>
-      <a href="#contact">CONTACT</a>
-    </nav>
-  </header>
+<header class="hero">
+<div class="kicker">Algiers, Algeria · Independent Researcher</div>
+<h1>I build systems that<br>run <span class="hl">unattended</span>,<br><span class="thin">and measure what they inherit.</span></h1>
+<p class="lede">Three areas: <b>agent platforms</b> where a model calls tools inside strict capability boundaries, <b>applied ML</b> where the hard part is knowing when retrieval or routing is wrong, and <b>security measurement</b> — trust boundaries, exposure, malware, and the surface area between them.</p>
+<p class="lede" style="margin-top:14px">Core runtimes execute <b>local-first on constrained hardware</b> — an ARM64 phone, an offline SQLite store, stateless zero-cost edge collectors, zero rented GPU. Deliberate: the systems keep operating when external APIs degrade or disappear.</p>
+<div class="cta"><a class="btn primary" href="#systems">See the systems ↓</a><a class="btn" href="#contact">security@marwan-naili.me</a></div>
+<div class="stats">
+<div class="stat"><div class="v">local-first</div><div class="l">ARM64 + stateless edge</div></div>
+<div class="stat"><div class="v">non-intrusive</div><div class="l">default measurement</div></div>
+<div class="stat"><div class="v">90 days</div><div class="l">disclosure window</div></div>
+<div class="stat"><div class="v">method + result</div><div class="l">published together</div></div>
+</div></header>
 
-  <section>
-    <p class="intro">I build systems that run unattended, and I measure what they inherit. Three areas: <b>agent platforms</b> where a model calls tools inside strict capability boundaries, <b>applied ML</b> where the hard part is knowing when retrieval or routing is wrong, and <b>security measurement</b> — trust boundaries, exposure, malware, and the surface area between them.</p>
-    <p class="intro">Core runtimes execute <b>local-first on constrained hardware</b> — an ARM64 phone, an offline SQLite store, stateless zero-cost edge collectors where continuous observation requires a vantage point, and zero rented GPU dependencies. That architecture is deliberate: the systems keep operating when external APIs degrade or disappear.</p>
+<section id="pillars"><div class="sec-head"><span class="no">01</span><h2>Pillars</h2></div><div class="grid">
+<div class="card"><div class="tag">[A] Agents</div><h3>Agentic systems</h3><p>Platforms where a model calls tools, executes code, and runs for hours without supervision. I work on the parts that fail under real load: sandbox containment, plugin permission models, network allowlisting below the application layer, loop guards, multi-lane failover.</p><div class="chips"><span class="chip">ANDROID</span><span class="chip">LINUX</span><span class="chip">PYTHON</span><span class="chip">CAPABILITY SECURITY</span><span class="chip">MCP</span></div></div>
+<div class="card"><div class="tag">[B] ML</div><h3>Applied ML &amp; evaluation</h3><p>Retrieval that is allowed to say <i>I don't know</i>, and evaluations that don't flatter the author. Two-tier RAG indexing, IDF-calibrated abstention, routing across small specialist models, adversarial needle retrieval, hand-built gold sets.</p><div class="chips"><span class="chip">RAG</span><span class="chip">ABSTENTION</span><span class="chip">SFT</span><span class="chip">ROUTING</span><span class="chip">ADVERSARIAL EVALS</span></div></div>
+<div class="card"><div class="tag">[C] Security</div><h3>Security measurement</h3><p>Trust-boundary audits, passive exposure enumeration, malware and exfiltration analysis, mobile attack-surface review. Static and dynamic analysis on collected artifacts. No exploitation, no credential testing, no state-affecting action.</p><div class="chips"><span class="chip">TRUST BOUNDARIES</span><span class="chip">RE</span><span class="chip">OSINT</span><span class="chip">APPSEC</span><span class="chip">DISCLOSURE</span></div></div>
+</div></section>
 
-    <div class="hero-actions">
-      <a class="btn btn--primary" href="research/">READ RESEARCH RECORD →</a>
-      <a class="btn" href="https://github.com/marwanainaili2307-web">GITHUB / LABS</a>
-      <a class="btn" href="#contact">COORDINATED DISCLOSURE</a>
-    </div>
+<section id="systems"><div class="sec-head"><span class="no">02</span><h2>Systems</h2></div><div class="grid">
+<div class="card"><div class="tag">Verified 2026-11-17</div><h3>Minis X<span class="badge">SHIPPED</span></h3><p>Autonomous agent runtime for Android (arm64-v8a): multi-provider routing, tool execution in an isolated Alpine PRoot guest, MCP plugins with declared permissions, an <code>LD_PRELOAD</code> connect() network allowlist, encrypted vault, scheduled wakes, 7-class loop-degradation guards. Verified on constrained hardware — not CI exit codes.</p><div class="chips"><span class="chip">PROOT SANDBOX</span><span class="chip">LD_PRELOAD NETGUARD</span><span class="chip">MCP</span><span class="chip">ENCRYPTED VAULT</span></div></div>
+<div class="card"><div class="tag">Verified 2026-11-16</div><h3>ARGUS<span class="badge">SHIPPED</span></h3><p>Append-only, content-addressed entity intelligence resolver on local SQLite across 22 collection rails. Distinguishes <code>absent</code>, <code>not-run</code>, and <code>failed</code> per source so missing coverage is never misread as clean. Deterministic SAME / DIFFERENT / UNKNOWN — no LLM in the verdict path, fail-closed citation validator.</p><div class="chips"><span class="chip">OSINT</span><span class="chip">SQLITE</span><span class="chip">DETERMINISTIC RESOLVER</span></div></div>
+<div class="card"><div class="tag">Verified 2026-09-29</div><h3>DarkTortilla RAT analysis<span class="badge">SHIPPED</span></h3><p>Static reverse engineering of a commodity RAT's Telegram Bot API exfiltration channel: multi-stage unpacking, C2 framing and schema reconstruction, offline IOC derivation. Air-gapped — no polling live C2.</p><div class="chips"><span class="chip">MALWARE RE</span><span class="chip">PROTOCOL RECONSTRUCTION</span><span class="chip">IOC</span></div></div>
+<div class="card"><div class="tag">Verified 2026-11-17</div><h3>CyberRAG<span class="badge">SHIPPED</span></h3><p>Offline security retrieval over OWASP WSTG v4.2, ATT&amp;CK, KEV/CVE and field methodology, built on one invariant: <b style="color:var(--ink)">abstention is a first-class output</b>. Keyed CVE lookups stay separate from conceptual chunks so catalogue volume never poisons methodology queries.</p><div class="chips"><span class="chip">SQLITE RAG</span><span class="chip">IDF CALIBRATION</span><span class="chip">ABSTENTION</span></div></div>
+<div class="card"><div class="tag">Active 2026-11</div><h3>Wormlab<span class="badge res">RESEARCH</span></h3><p>Small-model capability floor: sweeping open-weight models (1B–70B) against autonomous cyber-task fitness to find the quantitative floor below single-GPU scale — separating deterministic harness scaffolding from model rhetoric.</p><div class="chips"><span class="chip">CAPABILITY EVAL</span><span class="chip">MODEL SWEEP</span><span class="chip">GOLD SET</span></div></div>
+<div class="card"><div class="tag">Edge · */2 cron</div><h3>Observation wire<span class="badge">SHIPPED</span></h3><p>Cron-snapshot OSINT &amp; geospatial wire on stateless edge workers: ADS-B aviation, IODA outage telemetry, NASA VIIRS thermal anomalies, seismic feeds, market implied-probability shifts — append-only ledger, Algerian-scoped layer alongside.</p><div class="chips"><span class="chip">EDGE WORKERS</span><span class="chip">ADS-B / IODA / VIIRS</span><span class="chip">EVENT LEDGER</span></div></div>
+</div></section>
 
-    <div class="stats">
-      <div class="stat"><span class="v">local-first</span><span class="k">ARM64 + STATELESS EDGE</span></div>
-      <div class="stat"><span class="v">non-intrusive</span><span class="k">DEFAULT MEASUREMENT</span></div>
-      <div class="stat"><span class="v">90 days</span><span class="k">DISCLOSURE WINDOW</span></div>
-      <div class="stat"><span class="v">method + result</span><span class="k">PUBLISHED TOGETHER</span></div>
-    </div>
-  </section>
+<section id="method"><div class="sec-head"><span class="no">03</span><h2>Operating method</h2></div>
+<div class="term"><span class="c"># every claim, labeled</span><br><span class="p">$</span> verify --target post-state <span class="c"># exit 0 proves the mechanism ran, never the objective</span><br><span class="p">$</span> label observed|reported|inferred|unknown<br><span class="p">$</span> ship method+result --together <span class="o">→ or it is a screenshot, not research</span></div>
+<div class="method" style="margin-top:16px">
+<div class="card"><div class="n">/01</div><h3>Verify the target</h3><p>After anything that matters, inspect observable post-state — not exit codes or CI badges.</p></div>
+<div class="card"><div class="n">/02</div><h3>Keep layers apart</h3><p>Observed, reported, inferred, unknown. A subagent's output is a claim to verify, not ground truth.</p></div>
+<div class="card"><div class="n">/03</div><h3>Smallest change</h3><p>A verified minimal system on real hardware outranks an elaborate architecture that only exists in diagrams.</p></div>
+<div class="card"><div class="n">/04</div><h3>Refuse early</h3><p>No written authorization, no active testing. The passive boundary is held on day one, not explained on day ninety.</p></div>
+</div></section>
 
-  <section id="papers">
-    <div class="section-head">
-      <p class="section-label">01 — PUBLISHED CASE RECORDS</p>
-      <span class="section-sub"><a href="research/" style="color:var(--accent);text-decoration:none;">FULL ARCHIVE →</a></span>
-    </div>
-    <div class="featured-strip">
-      <a class="note-card" href="research/student-offer-trust-layer/">
-        <span class="note-kicker">2026-11-07 · TRUST-BOUNDARY ASSESSMENT</span>
-        <h3>Client-trusted entitlements: the attack surface under a student-verification flow</h3>
-        <p>Mapping five client-side trust decisions — unauthenticated org enumeration, client-assembled checkout entitlements, and structured rejection feedback — that turn offer fraud into deterministic iteration.</p>
-        <span class="note-read">READ ASSESSMENT →</span>
-      </a>
+<section id="research"><div class="sec-head"><span class="no">04</span><h2>Active measurement</h2></div><div class="grid">
+<div class="card"><div class="tag">Active · Q4 2026</div><h3>Critical infrastructure exposure census (.dz)</h3><p>Passive-first mail-authentication (DMARC/SPF/DKIM), DNS, and certificate-transparency census across Algerian critical sectors — energy, water, ports, rail, telecom edge. Findings route to the asset owner and CERT-CC / ARPCE before publication.</p><div class="chips"><span class="chip">PASSIVE DNS / CT</span><span class="chip">REPRODUCIBLE</span><span class="chip">CERT-CC / ARPCE</span></div></div>
+<div class="card"><div class="tag">Active</div><h3>Long-horizon agent degradation guards</h3><p>Instrumenting unattended multi-turn tool loops for 7 distinct failure classes — repetition collapse, empty-200 responses, length walls, context truncation — replacing blind retries with typed state exits and cross-lane failover.</p><div class="chips"><span class="chip">AGENT RELIABILITY</span><span class="chip">LOOP TELEMETRY</span><span class="chip">FAILOVER</span></div></div>
+</div></section>
 
-      <a class="note-card" href="research/impersonation-infrastructure-method/">
-        <span class="note-kicker">2026-09-29 · PASSIVE INFRASTRUCTURE METHOD</span>
-        <h3>Establishing duration and linkage on a live impersonation operation</h3>
-        <p>Generator signature attribution, JS bundle endpoint extraction, the architectural contradiction test, and edge cache-age duration inference applied to a live Algerian phishing operation.</p>
-        <span class="note-read">READ METHOD PAPER →</span>
-      </a>
-    </div>
-  </section>
+<section id="contact"><div class="sec-head"><span class="no">05</span><h2>Contact &amp; disclosure</h2></div><div class="contact">
+<div><p>Security correspondence acknowledged within <b style="color:var(--ink)">3 business days</b>. Machine-readable policy per RFC 9116 at <a href="/.well-known/security.txt">/.well-known/security.txt</a>.</p>
+<div class="cta"><a class="btn primary" href="mailto:security@marwan-naili.me">security@marwan-naili.me</a><a class="btn" href="https://github.com/marwanainaili2307-web">GitHub ↗</a><a class="btn" href="/research/">Research index ↗</a></div></div>
+<ul class="plain">
+<li><b>Scope</b> — any published system or study; .dz critical infrastructure via CERT-CC / ARPCE</li>
+<li><b>Timing</b> — ack in 3 business days; publish after remediation or 90 days</li>
+<li><b>Method</b> — non-intrusive by default; no exploitation, no credential stuffing, no DoS</li>
+<li><b>Safe harbor</b> — no legal action for good-faith research within these boundaries</li>
+</ul></div></section>
 
-  <section id="pillars">
-    <p class="section-label">02 — PILLARS</p>
-    <div class="pillars">
-
-      <article class="pillar">
-        <span class="idx">[A]</span>
-        <h3>Agentic systems</h3>
-        <p>Platforms where a model calls tools, executes code, and runs for hours without supervision. I work on the parts that fail under real load: sandbox containment, plugin permission models, network allowlisting enforced below the application layer, loop guards, and multi-lane failover.</p>
-        <p class="meta">ANDROID · LINUX · PYTHON · CAPABILITY SECURITY · MCP</p>
-      </article>
-
-      <article class="pillar">
-        <span class="idx">[B]</span>
-        <h3>Applied ML &amp; evaluation</h3>
-        <p>Retrieval that is allowed to say <i>I don't know</i>, and evaluations that don't flatter the author. Two-tier RAG indexing, IDF-calibrated abstention, routing across small specialist models, adversarial needle retrieval, and hand-built gold sets.</p>
-        <p class="meta">RAG · ABSTENTION · SFT · ROUTING · ADVERSARIAL EVALS</p>
-      </article>
-
-      <article class="pillar">
-        <span class="idx">[C]</span>
-        <h3>Security measurement</h3>
-        <p>Trust-boundary audits, passive exposure enumeration, malware and exfiltration analysis, and mobile attack-surface review. Static and dynamic analysis on collected artifacts. No exploitation, no credential testing, no state-affecting action.</p>
-        <p class="meta">TRUST BOUNDARIES · RE · OSINT · APPSEC · DISCLOSURE</p>
-      </article>
-
-    </div>
-  </section>
-
-  <section id="work">
-    <div class="section-head">
-      <p class="section-label">03 — SYSTEMS</p>
-      <span class="section-sub">VERIFIED ARTIFACTS &amp; LIVE INFRASTRUCTURE</span>
-    </div>
-    <div class="work">
-
-      <!-- FLAGSHIP LARGE CARD 1: Minis X -->
-      <article class="project project--large">
-        <div class="project-head">
-          <h3>Minis X</h3>
-          <div class="project-head-meta">
-            <span class="status-badge status-badge--shipped">SHIPPED</span>
-            <span class="verified-date">verified 2026-11-17</span>
-          </div>
-        </div>
-        <p>An autonomous agent runtime for Android (<code>arm64-v8a</code>): multi-provider model routing, tool execution inside an isolated Alpine Linux PRoot guest, runtime MCP plugins with declared permissions and an <code>LD_PRELOAD</code> <code>connect()</code> network allowlist, encrypted credential vault, scheduled wakes, and 7-class loop-degradation guards. Verified directly on constrained mobile hardware (<code>vc69</code>) rather than trusting CI exit codes.</p>
-        <div class="tag-row">
-          <span class="tag">ANDROID RUNTIME</span>
-          <span class="tag">PROOT SANDBOX</span>
-          <span class="tag">LD_PRELOAD NETGUARD</span>
-          <span class="tag">MCP PLUGINS</span>
-          <span class="tag">ENCRYPTED VAULT</span>
-        </div>
-        <div class="project-diagram" aria-label="Minis X capability sandbox schematic">
-          <svg viewBox="0 0 720 175" xmlns="http://www.w3.org/2000/svg" role="img">
-            <rect width="720" height="175" fill="#08090a"/>
-            <!-- Host Layer -->
-            <rect x="14" y="16" width="205" height="143" fill="#101214" stroke="#242a30"/>
-            <text x="26" y="36" fill="#5ee6b0" font-family="monospace" font-size="10.5" font-weight="600">ANDROID HOST (KOTLIN)</text>
-            <rect x="26" y="48" width="181" height="26" fill="#0b0d0e" stroke="#202428"/>
-            <text x="36" y="65" fill="#eceeed" font-family="monospace" font-size="10">Agent Loop + 7 Guardrails</text>
-            <rect x="26" y="82" width="181" height="26" fill="#0b0d0e" stroke="#202428"/>
-            <text x="36" y="99" fill="#eceeed" font-family="monospace" font-size="10">Encrypted Vault (No-Read)</text>
-            <rect x="26" y="116" width="181" height="28" fill="#0b0d0e" stroke="#245240"/>
-            <text x="36" y="134" fill="#9ba1a6" font-family="monospace" font-size="10">Permission Diff Gate</text>
-
-            <!-- Arrow 1 -->
-            <line x1="219" y1="88" x2="258" y2="88" stroke="#5ee6b0" stroke-width="1.2"/>
-            <polygon points="258,88 251,84 251,92" fill="#5ee6b0"/>
-            <text x="238" y="79" fill="#5d646b" font-family="monospace" font-size="9" text-anchor="middle">IPC</text>
-
-            <!-- Guest Sandbox -->
-            <rect x="260" y="16" width="235" height="143" fill="#101214" stroke="#245240" stroke-dasharray="4 2"/>
-            <text x="272" y="36" fill="#5ee6b0" font-family="monospace" font-size="10.5" font-weight="600">ALPINE PROOT GUEST (AARCH64)</text>
-            <rect x="272" y="48" width="211" height="26" fill="#0b0d0e" stroke="#202428"/>
-            <text x="282" y="65" fill="#eceeed" font-family="monospace" font-size="10">POSIX Shell + PyTools Harness</text>
-            <rect x="272" y="82" width="211" height="26" fill="#0b0d0e" stroke="#202428"/>
-            <text x="282" y="99" fill="#eceeed" font-family="monospace" font-size="10">MCP Servers (Scrubbed Env)</text>
-            <rect x="272" y="116" width="211" height="28" fill="#0d1714" stroke="#5ee6b0"/>
-            <text x="282" y="134" fill="#5ee6b0" font-family="monospace" font-size="10">LD_PRELOAD connect() Guard</text>
-
-            <!-- Arrow 2 -->
-            <line x1="495" y1="62" x2="536" y2="62" stroke="#5ee6b0" stroke-width="1.2"/>
-            <polygon points="536,62 529,58 529,66" fill="#5ee6b0"/>
-            <line x1="495" y1="130" x2="536" y2="130" stroke="#e6c15e" stroke-width="1.2" stroke-dasharray="3 2"/>
-            <polygon points="536,130 529,126 529,134" fill="#e6c15e"/>
-
-            <!-- Egress / Boundary -->
-            <rect x="538" y="28" width="168" height="58" fill="#101214" stroke="#245240"/>
-            <text x="550" y="48" fill="#5ee6b0" font-family="monospace" font-size="10" font-weight="600">ALLOWLISTED HOSTS</text>
-            <text x="550" y="66" fill="#9ba1a6" font-family="monospace" font-size="9.5">Manifest-declared TLS</text>
-
-            <rect x="538" y="98" width="168" height="52" fill="#141110" stroke="#4a3920"/>
-            <text x="550" y="118" fill="#e6c15e" font-family="monospace" font-size="10" font-weight="600">NETGUARD:BLOCK</text>
-            <text x="550" y="135" fill="#9ba1a6" font-family="monospace" font-size="9.5">Unlisted sockets dropped</text>
-          </svg>
-          <div class="diagram-caption">
-            <span>FIG 01 · CAPABILITY &amp; EGRESS CONTAINMENT BOUNDARY</span>
-            <span>HOST VAULT → SCRUBBED GUEST → SOCKET ALLOWLIST</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- FLAGSHIP LARGE CARD 2: ARGUS -->
-      <article class="project project--large">
-        <div class="project-head">
-          <h3>ARGUS</h3>
-          <div class="project-head-meta">
-            <span class="status-badge status-badge--shipped">SHIPPED</span>
-            <span class="verified-date">verified 2026-11-16</span>
-          </div>
-        </div>
-        <p>Append-only, content-addressed entity intelligence resolver running locally on SQLite across 22 collection rails. Distinguishes <code>absent</code>, <code>not-run</code>, and <code>failed</code> per source so missing coverage is never misread as clean state. Deterministic resolution emits <code>SAME / DIFFERENT / UNKNOWN</code> with no LLM in the verdict path, gated by a fail-closed citation validator.</p>
-        <div class="tag-row">
-          <span class="tag">OSINT</span>
-          <span class="tag">CONTENT-ADDRESSED SQLITE</span>
-          <span class="tag">DETERMINISTIC RESOLVER</span>
-          <span class="tag">FAIL-CLOSED CITATIONS</span>
-        </div>
-        <div class="project-diagram" aria-label="ARGUS deterministic resolution pipeline">
-          <svg viewBox="0 0 720 165" xmlns="http://www.w3.org/2000/svg" role="img">
-            <rect width="720" height="165" fill="#08090a"/>
-            <!-- Stage 1 -->
-            <rect x="14" y="22" width="152" height="120" fill="#101214" stroke="#242a30"/>
-            <text x="26" y="42" fill="#5ee6b0" font-family="monospace" font-size="10" font-weight="600">22 COLLECTION RAILS</text>
-            <text x="26" y="64" fill="#9ba1a6" font-family="monospace" font-size="9.5">· DNS / CT / WHOIS</text>
-            <text x="26" y="82" fill="#9ba1a6" font-family="monospace" font-size="9.5">· Registry / Handles</text>
-            <text x="26" y="100" fill="#9ba1a6" font-family="monospace" font-size="9.5">· Coverage state:</text>
-            <text x="26" y="116" fill="#e6c15e" font-family="monospace" font-size="9">  ok | absent | failed</text>
-
-            <line x1="166" y1="82" x2="198" y2="82" stroke="#5ee6b0" stroke-width="1.2"/>
-            <polygon points="198,82 191,78 191,86" fill="#5ee6b0"/>
-
-            <!-- Stage 2 -->
-            <rect x="200" y="22" width="164" height="120" fill="#101214" stroke="#242a30"/>
-            <text x="212" y="42" fill="#5ee6b0" font-family="monospace" font-size="10" font-weight="600">SHA-256 SNAPSHOT DB</text>
-            <text x="212" y="64" fill="#eceeed" font-family="monospace" font-size="9.5">Append-only SQLite</text>
-            <text x="212" y="84" fill="#9ba1a6" font-family="monospace" font-size="9.5">Immutable raw blobs</text>
-            <text x="212" y="102" fill="#9ba1a6" font-family="monospace" font-size="9.5">Timestamped edges</text>
-            <text x="212" y="120" fill="#5d646b" font-family="monospace" font-size="9">absent != not-run</text>
-
-            <line x1="364" y1="82" x2="396" y2="82" stroke="#5ee6b0" stroke-width="1.2"/>
-            <polygon points="396,82 389,78 389,86" fill="#5ee6b0"/>
-
-            <!-- Stage 3 -->
-            <rect x="398" y="22" width="150" height="120" fill="#101214" stroke="#242a30"/>
-            <text x="410" y="42" fill="#5ee6b0" font-family="monospace" font-size="10" font-weight="600">ENTITY RESOLVER</text>
-            <text x="410" y="64" fill="#eceeed" font-family="monospace" font-size="9.5">Zero LLM in verdict</text>
-            <rect x="410" y="76" width="126" height="48" fill="#0b0d0e" stroke="#202428"/>
-            <text x="420" y="94" fill="#5ee6b0" font-family="monospace" font-size="9.5">SAME / DIFFERENT</text>
-            <text x="420" y="112" fill="#6aa9ee" font-family="monospace" font-size="9.5">UNKNOWN (bounded)</text>
-
-            <line x1="548" y1="82" x2="580" y2="82" stroke="#5ee6b0" stroke-width="1.2"/>
-            <polygon points="580,82 573,78 573,86" fill="#5ee6b0"/>
-
-            <!-- Stage 4 -->
-            <rect x="582" y="22" width="124" height="120" fill="#0d1714" stroke="#5ee6b0"/>
-            <text x="594" y="42" fill="#5ee6b0" font-family="monospace" font-size="10" font-weight="600">CITATION GATE</text>
-            <text x="594" y="66" fill="#eceeed" font-family="monospace" font-size="9.5">Fails closed on</text>
-            <text x="594" y="82" fill="#eceeed" font-family="monospace" font-size="9.5">uncited claims</text>
-            <text x="594" y="114" fill="#5ee6b0" font-family="monospace" font-size="9">→ Verified Brief</text>
-          </svg>
-          <div class="diagram-caption">
-            <span>FIG 02 · PROVENANCE-LOCKED ENTITY RESOLUTION</span>
-            <span>NO LLM IN VERDICT PATH · EVERY CLAIM HASH-CITED</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- FLAGSHIP LARGE CARD 3: DarkTortilla / C2 Protocol RE -->
-      <article class="project project--large">
-        <div class="project-head">
-          <h3>DarkTortilla RAT — Exfiltration Protocol Analysis</h3>
-          <div class="project-head-meta">
-            <span class="status-badge status-badge--shipped">SHIPPED</span>
-            <span class="verified-date">verified 2026-09-29</span>
-          </div>
-        </div>
-        <p>Static reverse engineering of a commodity RAT's Telegram Bot API exfiltration channel: multi-stage payload unpacking, C2 framing and exfiltration schema reconstruction from decompiled artifacts, and offline derivation of network and host indicators of compromise. Conducted strictly in an air-gapped environment without polling live C2 infrastructure.</p>
-        <div class="tag-row">
-          <span class="tag">MALWARE RE</span>
-          <span class="tag">PROTOCOL RECONSTRUCTION</span>
-          <span class="tag">IOC DERIVATION</span>
-          <span class="tag">OFFLINE ISOLATION</span>
-        </div>
-        <div class="project-diagram" aria-label="DarkTortilla RAT offline unpacking and protocol reconstruction">
-          <svg viewBox="0 0 720 155" xmlns="http://www.w3.org/2000/svg" role="img">
-            <rect width="720" height="155" fill="#08090a"/>
-            <rect x="14" y="24" width="155" height="106" fill="#101214" stroke="#242a30"/>
-            <text x="26" y="44" fill="#e6c15e" font-family="monospace" font-size="10" font-weight="600">PACKED DROPPER</text>
-            <text x="26" y="66" fill="#9ba1a6" font-family="monospace" font-size="9.5">Obfuscated stub</text>
-            <text x="26" y="84" fill="#9ba1a6" font-family="monospace" font-size="9.5">Encrypted resource</text>
-            <text x="26" y="108" fill="#5d646b" font-family="monospace" font-size="9">Air-gapped sample</text>
-
-            <line x1="169" y1="77" x2="203" y2="77" stroke="#5ee6b0" stroke-width="1.2"/>
-            <polygon points="203,77 196,73 196,81" fill="#5ee6b0"/>
-
-            <rect x="205" y="24" width="165" height="106" fill="#101214" stroke="#242a30"/>
-            <text x="217" y="44" fill="#5ee6b0" font-family="monospace" font-size="10" font-weight="600">STATIC EXTRACTION</text>
-            <text x="217" y="66" fill="#eceeed" font-family="monospace" font-size="9.5">Config &amp; key recovery</text>
-            <text x="217" y="84" fill="#9ba1a6" font-family="monospace" font-size="9.5">Stage-2 payload dump</text>
-            <text x="217" y="108" fill="#5d646b" font-family="monospace" font-size="9">Zero live execution</text>
-
-            <line x1="370" y1="77" x2="404" y2="77" stroke="#5ee6b0" stroke-width="1.2"/>
-            <polygon points="404,77 397,73 397,81" fill="#5ee6b0"/>
-
-            <rect x="406" y="24" width="155" height="106" fill="#101214" stroke="#242a30"/>
-            <text x="418" y="44" fill="#5ee6b0" font-family="monospace" font-size="10" font-weight="600">C2 SCHEMA MAP</text>
-            <text x="418" y="66" fill="#eceeed" font-family="monospace" font-size="9.5">Telegram Bot API</text>
-            <text x="418" y="84" fill="#9ba1a6" font-family="monospace" font-size="9.5">Beacon / ZIP framing</text>
-            <text x="418" y="108" fill="#5d646b" font-family="monospace" font-size="9">Zero bot token ping</text>
-
-            <line x1="561" y1="77" x2="593" y2="77" stroke="#5ee6b0" stroke-width="1.2"/>
-            <polygon points="593,77 586,73 586,81" fill="#5ee6b0"/>
-
-            <rect x="595" y="24" width="111" height="106" fill="#0d1714" stroke="#5ee6b0"/>
-            <text x="607" y="44" fill="#5ee6b0" font-family="monospace" font-size="10" font-weight="600">DERIVED IOCS</text>
-            <text x="607" y="66" fill="#eceeed" font-family="monospace" font-size="9.5">SHA-256 rules</text>
-            <text x="607" y="84" fill="#eceeed" font-family="monospace" font-size="9.5">Mutex / paths</text>
-            <text x="607" y="108" fill="#5ee6b0" font-family="monospace" font-size="9">Detection set</text>
-          </svg>
-          <div class="diagram-caption">
-            <span>FIG 03 · OFFLINE PAYLOAD UNPACKING &amp; EXFILTRATION SCHEMA</span>
-            <span>STATIC RECOVERY ONLY · NO LIVE C2 CONTACT</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- SMALL CARDS (live services, public tools, active systems) -->
-      <article class="project project--small">
-        <div class="project-head">
-          <h3><a href="https://argus-panoptes.pages.dev">Argus Panoptes</a></h3>
-          <span class="status-badge status-badge--shipped">LIVE</span>
-        </div>
-        <p class="verified-date">verified 2026-11-16</p>
-        <p>Cron-snapshot OSINT &amp; geospatial observation wire (<code>*/2 * * * *</code> on stateless edge workers): ADS-B aviation, IODA internet outage telemetry, NASA VIIRS thermal anomalies, seismic feeds, and market implied-probability shifts stored in an append-only ledger — with an Algerian-scoped layer running alongside it.</p>
-        <div class="project-links">
-          <a href="https://argus-panoptes.pages.dev">LIVE CONSOLE →</a>
-        </div>
-        <div class="tag-row">
-          <span class="tag">EDGE WORKERS</span>
-          <span class="tag">ADS-B / IODA / VIIRS</span>
-          <span class="tag">EVENT LEDGER</span>
-        </div>
-      </article>
-
-      <article class="project project--small">
-        <div class="project-head">
-          <h3>CyberRAG</h3>
-          <span class="status-badge status-badge--shipped">SHIPPED</span>
-        </div>
-        <p class="verified-date">verified 2026-11-17</p>
-        <p>Offline security retrieval arsenal indexing OWASP WSTG v4.2, ATT&amp;CK, KEV/CVE records, and field methodology around one invariant: <b>abstention is a first-class output</b>. Separates keyed CVE lookups from conceptual chunks so catalogue volume never poisons methodology queries.</p>
-        <div class="tag-row">
-          <span class="tag">SQLITE RAG</span>
-          <span class="tag">IDF CALIBRATION</span>
-          <span class="tag">ABSTENTION</span>
-          <span class="tag">WSTG / ATT&amp;CK</span>
-        </div>
-      </article>
-
-      <article class="project project--small">
-        <div class="project-head">
-          <h3><a href="https://github.com/marwanainaili2307-web/argon-bridge">argon-bridge</a></h3>
-          <span class="status-badge status-badge--shipped">PUBLIC</span>
-        </div>
-        <p class="verified-date">verified 2026-11-15</p>
-        <p>Zero-dependency Python OpenAI-compatible inference bridge built with pure standard library for constrained environments (Termux / Alpine PRoot). Preserves multi-turn session state and deterministic tool-call translation without heavy SDK bloat.</p>
-        <div class="project-links">
-          <a href="https://github.com/marwanainaili2307-web/argon-bridge">REPOSITORY →</a>
-        </div>
-        <div class="tag-row">
-          <span class="tag">PYTHON STDLIB</span>
-          <span class="tag">OPENAI-COMPAT</span>
-          <span class="tag">TOOL CALLING</span>
-        </div>
-      </article>
-
-      <article class="project project--small">
-        <div class="project-head">
-          <h3><a href="https://github.com/marwanainaili2307-web/sheerid-recon">sheerid-recon</a></h3>
-          <span class="status-badge status-badge--shipped">PUBLIC</span>
-        </div>
-        <p class="verified-date">verified 2026-11-07</p>
-        <p>Sanitized security-reconnaissance companion artifact to the student-verification trust-boundary assessment: documents public organization-search exposure, state-machine transitions, and structured rejection surfaces from the client boundary.</p>
-        <div class="project-links">
-          <a href="https://github.com/marwanainaili2307-web/sheerid-recon">REPOSITORY →</a>
-          <a href="research/student-offer-trust-layer/">CASE PAPER →</a>
-        </div>
-        <div class="tag-row">
-          <span class="tag">TRUST BOUNDARIES</span>
-          <span class="tag">RECON ARTIFACT</span>
-          <span class="tag">SANITIZED</span>
-        </div>
-      </article>
-
-      <article class="project project--small">
-        <div class="project-head">
-          <h3><a href="https://github.com/marwangpt237/Algeria-wilayas">Algeria Wilayas &amp; Communes (Law 26-06)</a></h3>
-          <span class="status-badge status-badge--shipped">PUBLIC</span>
-        </div>
-        <p class="verified-date">verified 2026-09-28</p>
-        <p>All 69 Algerian wilayas and their communes updated for the 2026 administrative reform, shipped in Arabic, Latin/ASCII, and bilingual JSON schemas with a reproducible build pipeline rather than a manual spreadsheet export.</p>
-        <div class="project-links">
-          <a href="https://github.com/marwangpt237/Algeria-wilayas">DATASET REPO →</a>
-        </div>
-        <div class="tag-row">
-          <span class="tag">DATASET</span>
-          <span class="tag">LAW 26-06</span>
-          <span class="tag">REPRODUCIBLE BUILD</span>
-        </div>
-      </article>
-
-      <article class="project project--small">
-        <div class="project-head">
-          <h3>Wormlab — Small-Model Capability Floor</h3>
-          <span class="status-badge status-badge--research">RESEARCH</span>
-        </div>
-        <p class="verified-date">active 2026-11</p>
-        <p>Sweeping open-weight model sizes (1B–70B) against autonomous cyber-task fitness to establish the quantitative capability floor below single-GPU scale — separating deterministic harness scaffolding and micro-policies from model rhetoric.</p>
-        <div class="project-links">
-          <a href="research/#wormlab">SWEEP DESIGN →</a>
-        </div>
-        <div class="tag-row">
-          <span class="tag">CAPABILITY EVAL</span>
-          <span class="tag">MODEL SWEEP</span>
-          <span class="tag">GOLD SET</span>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <section id="method">
-    <p class="section-label">04 — OPERATING METHOD</p>
-    <dl class="defs">
-      <div>
-        <dt>Verify the target</dt>
-        <dd>A passing command proves the mechanism ran; it never proves the objective was met. After anything that matters, I inspect observable post-state rather than trusting an exit code or CI badge.</dd>
-      </div>
-      <div>
-        <dt>Keep layers apart</dt>
-        <dd>Observed, reported, inferred, unknown. A subagent or tool output is a claim to verify, not ground truth. Provenance and confidence stay separated in every record.</dd>
-      </div>
-      <div>
-        <dt>Smallest change</dt>
-        <dd>Incremental beats ornamental. A verified minimal system running on real hardware outranks an elaborate architecture that only exists in diagrams.</dd>
-      </div>
-      <div>
-        <dt>Method with result</dt>
-        <dd>Procedure, timestamp, boundary conditions, and reproduction notes ship alongside the finding. Without the method and its limits, a finding is a screenshot, not research.</dd>
-      </div>
-      <div>
-        <dt>Refuse early</dt>
-        <dd>No written authorization, no active testing. Holding a strict passive/client-observable boundary on day one is cheaper than explaining an incident on day ninety.</dd>
-      </div>
-    </dl>
-  </section>
-
-  <section id="active">
-    <p class="section-label">05 — ACTIVE MEASUREMENT</p>
-    <div class="work">
-      <article class="project project--small">
-        <div class="project-head">
-          <h3>Critical infrastructure exposure census (.dz)</h3>
-          <span class="status-badge status-badge--active">ACTIVE</span>
-        </div>
-        <p class="verified-date">ongoing · Q4 2026</p>
-        <p>Passive-first mail-authentication (DMARC/SPF/DKIM), DNS, and certificate-transparency census across Algerian critical sectors — energy, water, ports, rail, telecom edge. Findings route to the asset owner and CERT-CC / ARPCE prior to publication.</p>
-        <div class="tag-row">
-          <span class="tag">PASSIVE DNS / CT</span>
-          <span class="tag">REPRODUCIBLE</span>
-          <span class="tag">CERT-CC / ARPCE</span>
-        </div>
-      </article>
-
-      <article class="project project--small">
-        <div class="project-head">
-          <h3>Long-horizon agent degradation guards</h3>
-          <span class="status-badge status-badge--active">ACTIVE</span>
-        </div>
-        <p class="verified-date">ongoing · Q4 2026</p>
-        <p>Instrumenting unattended multi-turn tool loops for 7 distinct failure classes — repetition collapse, empty-200 responses, length walls, and context truncation — replacing blind retries with typed state exits and cross-lane failover.</p>
-        <div class="tag-row">
-          <span class="tag">AGENT RELIABILITY</span>
-          <span class="tag">LOOP TELEMETRY</span>
-          <span class="tag">FAILOVER</span>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section id="contact">
-    <p class="section-label">06 — CONTACT &amp; DISCLOSURE</p>
-
-    <div class="contact-grid">
-      <div class="contact-cell">
-        <span class="k">GENERAL &amp; RESEARCH</span>
-        <span class="v"><a href="mailto:contact@marwan-naili.me">contact@marwan-naili.me</a></span>
-      </div>
-      <div class="contact-cell">
-        <span class="k">SECURITY &amp; COORDINATED DISCLOSURE</span>
-        <span class="v"><a href="mailto:security@marwan-naili.me">security@marwan-naili.me</a></span>
-      </div>
-      <div class="contact-cell">
-        <span class="k">GITHUB (RESEARCH &amp; SECURITY LABS)</span>
-        <span class="v"><a href="https://github.com/marwanainaili2307-web">github.com/marwanainaili2307-web</a></span>
-      </div>
-      <div class="contact-cell">
-        <span class="k">GITHUB (OPEN TOOLS &amp; DATASETS)</span>
-        <span class="v"><a href="https://github.com/marwangpt237">github.com/marwangpt237</a></span>
-      </div>
-    </div>
-
-    <div class="disclosure-block">
-      <p class="section-label">DISCLOSURE TERMS</p>
-      <p>Security correspondence acknowledged within 3 business days. Machine-readable policy served per RFC 9116 at <a href="https://marwan-naili.me/.well-known/security.txt">/.well-known/security.txt</a>.</p>
-      <ul class="bullets">
-        <li><b>Contact</b><span><a href="mailto:security@marwan-naili.me">security@marwan-naili.me</a> — canonical policy at <a href="https://marwan-naili.me/.well-known/security.txt">/.well-known/security.txt</a></span></li>
-        <li><b>Scope</b><span>Reports accepted across any published system or study. Findings affecting Algerian critical infrastructure route through CERT-CC / ARPCE rather than public release.</span></li>
-        <li><b>Timing</b><span>Acknowledgement within 3 business days. Public method release after remediation or 90 days of vendor silence.</span></li>
-        <li><b>Method</b><span>Non-intrusive by default — no exploitation, no credential stuffing, no denial of service, no state-modifying requests.</span></li>
-        <li><b>Safe harbor</b><span>No legal action against researchers acting in good faith within these boundaries; attribution only with explicit consent.</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <footer>
-    <span>© 2026 MARWAN NAILI — ALGIERS, DZ</span>
-    <span><a href="research/">RESEARCH RECORD</a> · <a href="feed.xml">ATOM FEED</a> · <a href="llms.txt">LLMS.TXT</a></span>
-  </footer>
-
-</div>
-</body>
-</html>
+<footer><span>© 2026 Marwan Naili · Algiers</span><span>local-first · $0 rails · method ships with result</span></footer>
+</div></body></html>
